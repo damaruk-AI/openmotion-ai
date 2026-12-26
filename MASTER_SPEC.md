@@ -4,15 +4,17 @@
 In scope: text-to-video first; later image/reference-to-video, control and audio.
 Out of scope for now: audio, long-form video, real-person likeness generation, serving or product work.
 
-## 2. Ownership boundary (proposed, see D-004)
-| Use of an external pretrained network | Rule |
+## 2. Ownership boundary (D-004, accepted)
+| Use of an external pretrained model | Rule |
 |---|---|
-| As weights inside our model (tokenizer, text encoder, generator, decoder) | Not allowed |
-| As a training-time loss or distillation target (e.g. LPIPS, DINOv2) | Not allowed by default |
-| As a data-processing tool (captioning, filtering, scoring) | Allowed, disclosed per dataset |
-| For evaluation only | Allowed, disclosed per report |
+| Weights in any OPENMOTION model component, including initialization | Not allowed |
+| Inside a training loss (e.g. LPIPS or other pretrained features) | Not allowed |
+| Teacher for distillation (e.g. DINOv2 alignment) | Not allowed |
+| Caption generation | Allowed, disclosed |
+| Evaluation | Allowed, disclosed |
+| Any other use (e.g. filtering, scoring, safety screening) | Not allowed unless approved (D-014) |
 
-Initializing from an image model is also excluded under principle 1.
+Separation: only caption text passes from a captioner into training, never its features or embeddings. Evaluator outputs are never used as gradients, rewards or training targets. External weights are never stored in or released with our checkpoints.
 
 ## 3. Components (names provisional)
 | Component | Role | Input → output | First stage |

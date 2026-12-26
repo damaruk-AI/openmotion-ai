@@ -121,14 +121,14 @@
 - Architecture: identity signals split by frequency, injected into a DiT
 - Objective: diffusion (*verify*). Data: NR. Compute: NR
 - Results/limits: authors report better identity preservation; human faces only
-- Lesson: low and high frequency identity cues differ. Compatibility: built on pretrained video model; idea only
+- Lesson: low and high frequency identity cues differ. Compatibility: built on pretrained video model; may also use pretrained face encoders (*verify*); idea only under D-004
 
 ### VideoJAM [S]
 - Authors: Hila Chefer et al. Date: 2025-02. Link: https://arxiv.org/abs/2502.02492
 - Architecture: two added linear layers; predicts appearance and motion jointly
 - Objective: joint prediction. Data: NR. Compute: NR
 - Results/limits: authors report better motion coherence on pretrained models; from-scratch effect untested
-- Lesson: candidate for H6. Compatibility: method usable
+- Lesson: candidate for H6. Compatibility: under D-004, usable only with motion targets from ground truth or non-learned optical flow; the paper likely uses a pretrained flow model (*verify*)
 
 ## Queued [Q] (links not opened this session)
 - DiT, Peebles & Xie, 2022: https://arxiv.org/abs/2212.09748

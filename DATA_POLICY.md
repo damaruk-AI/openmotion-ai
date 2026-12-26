@@ -25,7 +25,12 @@ A dataset's top-level license does not clear the videos inside it.
 Procedural and Blender-rendered scenes made by us; Blender open movies; Wikimedia Commons video; NASA media; consented recordings from contributors.
 
 ## Manifest fields
-item_id, source_url, creator, license, license_url, date_retrieved, tier, attribution_text, contains_people, consent_basis, sha256, removal_status.
+item_id, source_url, creator, license, license_url, date_retrieved, tier, attribution_text, contains_people, consent_basis, caption_source, caption_tool_id, sha256, removal_status.
+
+## External pretrained tools (D-004)
+For data preparation, only caption generation is allowed. Filtering, scoring and safety screening with pretrained models await D-014.
+
+Keep a tool register with: tool_id, name, version, weights_source, license, whether its terms allow training on its outputs, purpose, dataset_version, date_used. A tool whose terms do not allow this use is not used.
 
 ## People and safety
 - No identity training on real people without documented consent.

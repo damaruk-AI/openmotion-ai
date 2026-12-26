@@ -4,7 +4,7 @@ Stages advance on evidence, not dates.
 
 | Stage | Work | Exit gate |
 |---|---|---|
-| R0 | Documents, literature, rights policy | Owner approves; D-004 to D-007 resolved |
+| R0 | Documents, literature, rights policy | Owner approves; D-005 to D-007 resolved |
 | R1 | Toy pipeline: synthetic data, tiny tokenizer and generator | Reproducible run that resumes; measured throughput; beats a repeat-first-frame baseline |
 | R2 | Narrow-domain text-to-video at 128 px | Prompt-following above shuffled-prompt control; written cost model; faculty or sponsor support |
 | R3 | 256 px multi-domain with own data | Compute secured; data card; external review |

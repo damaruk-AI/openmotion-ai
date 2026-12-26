@@ -17,6 +17,9 @@
 | Prompt following | Attribute accuracy on held-out combinations; shuffled-prompt control | |
 | Human | Blinded pairwise comparison, at least 3 raters | Report rater count |
 
+## External pretrained evaluators (D-004)
+Allowed for evaluation only. Each report names every evaluator and its version. Their outputs are never used as training losses, rewards or distillation targets.
+
 ## Baselines
 Repeat first frame, nearest training clip (also detects memorization), previous best internal model.
 

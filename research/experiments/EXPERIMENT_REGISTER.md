@@ -1,10 +1,10 @@
 # Experiment Register
 
-None has run. Caps are spending limits, not performance estimates. Code starts only after R0 approval.
+None has run. Caps are spending limits, not performance estimates. Code starts only after R0 approval. All experiments follow D-004.
 
 | ID | Experiment | Output | GPU-hour cap | Depends on | Status |
 |---|---|---|---|---|---|
-| E0 | Data manifest and license checker | Valid manifest for first dataset | 0 | D-005 | Planned |
+| E0 | Data manifest and license checker | Valid manifest and external-tool register for first dataset | 0 | D-005 | Planned |
 | E1 | Synthetic video generator (shapes, collisions, text labels, held-out combinations) | Dataset + ground truth | 0 | D-006 | Planned |
 | E6 | Throughput and memory benchmark on T4 | GPU-hours per training step by size | 2 | E1 | Planned |
 | E7 | Checkpoint and resume across sessions | Identical loss curve within tolerance | 3 | E1 | Planned |

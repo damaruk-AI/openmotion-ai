@@ -11,6 +11,8 @@ No architecture is decided. Assessments below are **judgments to test**, not mea
 | Joint tokenizer/denoiser design | Better use of high compression | Couples two hard problems | LTX-Video |
 | Low-res pixel space | No autoencoder needed; good debugging baseline | Does not scale | — |
 
+Under D-004, tokenizer training cannot use pretrained perceptual losses such as LPIPS. Use pixel or frequency-domain losses, and train any discriminator from scratch. Sharp reconstruction may be harder to reach.
+
 ## Generative core
 | Option | For | Against | Reference |
 |---|---|---|---|
