@@ -5,7 +5,7 @@ An open video-generation foundation model that produces photorealistic video, an
 
 ## Principles
 1. Every learned model component is trained from scratch.
-2. No pretrained video-generation weights as a foundation.
+2. No pretrained weights from any model (video, image, text or other) are incorporated into any OPENMOTION model component, including as initialization. See D-004 in [DECISION_LOG.md](DECISION_LOG.md).
 3. Published research guides design.
 4. Established frameworks (for example PyTorch) are used where appropriate.
 5. Dataset licenses, permissions and provenance are respected.

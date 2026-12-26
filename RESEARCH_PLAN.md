@@ -10,7 +10,7 @@ Method for each topic: read → state alternatives → write a hypothesis → ch
 | 4 | Latent diffusion | Is latent space worth the autoencoder cost at our scale? | latent vs low-resolution pixel space | E2, E3 |
 | 5 | Rectified flow | Better quality per GPU-hour than diffusion? | DDPM / v-prediction, rectified flow / flow matching | E3 |
 | 6 | Temporal consistency | What causes flicker and drift for us? | full-clip generation, keyframes + interpolation, temporal losses | E4 |
-| 7 | Motion | Does an explicit motion signal help? | none, motion-score conditioning, joint appearance-motion target (targets from ground truth or non-learned optical flow) | E8 |
+| 7 | Motion | Does an explicit motion signal help? | none, motion-score conditioning, joint appearance-motion target. Motion scores and motion targets alike must come from synthetic ground truth or non-learned methods; pretrained optical-flow models are prohibited for both (D-004) | E8 |
 | 8 | Identity | How to keep a subject stable? | first-frame conditioning, reference tokens from our own encoder, frequency-split features | after R2 |
 | 9 | Physics | What can be measured at small scale? | synthetic scenes with known dynamics, Physics-IQ later | E1, E8 |
 | 10 | Efficiency | How far can free and low-cost compute go? | mixed precision, latent caching, patch masking, DDP/FSDP | E6, E7 |
