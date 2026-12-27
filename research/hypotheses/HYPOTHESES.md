@@ -1,6 +1,6 @@
 # Research Hypotheses
 
-All are untested. Comparisons use equal GPU-hours and at least 3 seeds where affordable.
+All are untested; none is a result. Comparisons use equal GPU-hours and at least 3 seeds where affordable.
 
 | ID | Hypothesis | Rejected if | Test |
 |---|---|---|---|
@@ -11,3 +11,4 @@ All are untested. Comparisons use equal GPU-hours and at least 3 seeds where aff
 | H5 | Pretraining our generator on our own images, then video, beats video-only training | No gain at equal total GPU-hours | E9 |
 | H6 | An auxiliary motion target (from ground truth or non-learned optical flow) reduces motion errors | Known-trajectory error does not drop | E8 |
 | H7 | Synthetic scenes with known physics and identities reveal failures that visual-quality scores miss | Scores rank models the same way | E8 |
+| H8 | For 64 px video, a raw-pixel transformer predicting clean data matches or beats a latent model at equal GPU-hours | The latent model scores better, counting tokenizer training | E10 |

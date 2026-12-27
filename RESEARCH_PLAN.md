@@ -7,7 +7,7 @@ Method for each topic: read → state alternatives → write a hypothesis → ch
 | 1 | Tokenization | Which compression ratio and latent type can we train ourselves? | causal 3D VAE, discrete tokenizer, high-compression AE, image VAE + temporal layers | E2 |
 | 2 | Text encoder | How to train one from scratch? | text-only pretraining then freeze, joint training, contrastive video/image-text | E5 |
 | 3 | Backbone | How to mix space and time? | full 3D attention, factorized attention, space-time U-Net, autoregressive | E4 |
-| 4 | Latent diffusion | Is latent space worth the autoencoder cost at our scale? | latent vs low-resolution pixel space | E2, E3 |
+| 4 | Latent diffusion | Is latent space worth the autoencoder cost at our scale? | latent vs raw pixels (JiT-style; image evidence only so far) | E10 |
 | 5 | Rectified flow | Better quality per GPU-hour than diffusion? | DDPM / v-prediction, rectified flow / flow matching | E3 |
 | 6 | Temporal consistency | What causes flicker and drift for us? | full-clip generation, keyframes + interpolation, temporal losses | E4 |
 | 7 | Motion | Does an explicit motion signal help? | none, motion-score conditioning, joint appearance-motion target. Motion scores and motion targets alike must come from synthetic ground truth or non-learned methods; pretrained optical-flow models are prohibited for both (D-004) | E8 |

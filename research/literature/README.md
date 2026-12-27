@@ -1,20 +1,30 @@
 # Literature Review
 
 ## Reading depth (be honest about this)
-- **[F]** substantial parts of the full text read
-- **[A]** abstract page only
-- **[S]** search excerpts only
+- **[F]** full text read
+- **[INCOMPLETE]** only the parts named; the record is not fully verified
+- **[A]** abstract page only, **[S]** search excerpts only (records outside the priority ten)
 - **[Q]** queued, not read
 
-"NR" = not reviewed yet; it does not mean the paper omits it. Notes marked *verify* come from background knowledge and need checking against the paper. Retrieved December 2026.
+"NR" = not reviewed yet; it does not mean the paper omits it. Notes marked *verify* are unconfirmed. Every result below is the authors' claim: OPENMOTION has reproduced none of them. Retrieved December 2026.
 
-## Priority ten
-1. Open-Sora 2.0  2. MicroDiT  3. Rectified flow transformers (SD3)  4. DiT [Q]  5. Latte
-6. Wan  7. LTX-Video  8. MAGVIT-v2  9. xGen-VideoSyn-1  10. Flow Matching [Q]
+## Priority ten: 1 read in full, 9 incomplete
+| Paper | Status |
+|---|---|
+| MAGVIT-v2 | [F] |
+| Open-Sora 2.0 | INCOMPLETE |
+| MicroDiT | INCOMPLETE |
+| Rectified flow transformers (SD3) | INCOMPLETE |
+| DiT | INCOMPLETE |
+| Latte | INCOMPLETE |
+| Wan | INCOMPLETE |
+| LTX-Video | INCOMPLETE |
+| xGen-VideoSyn-1 | INCOMPLETE |
+| Flow Matching | INCOMPLETE |
 
 ## Records
 
-### Latte: Latent Diffusion Transformer for Video Generation [A]
+### Latte: Latent Diffusion Transformer for Video Generation [INCOMPLETE: abstract]
 - Authors: Xin Ma, Yaohui Wang, Xinyuan Chen, Gengyun Jia, Ziwei Liu, Yuan-Fang Li, Cunjian Chen, Yu Qiao
 - Date: 2024-01-05 (v3 2025-05-01). Link: https://arxiv.org/abs/2401.03048
 - Architecture: latent diffusion transformer; four space/time decomposition variants
@@ -34,18 +44,19 @@
 - Lesson: keyframes-then-interpolate can hurt global consistency; downsample in time too
 - Compatibility: relies on a pretrained text-to-image model; idea only
 
-### xGen-VideoSyn-1 [A]
+### xGen-VideoSyn-1 [INCOMPLETE: abstract, excerpts]
 - Authors: Can Qin, Congying Xia, Krithika Ramakrishnan, Michael Ryoo, Lifu Tu, Yihao Feng, Manli Shu, Honglu Zhou, Anas Awadalla, Jun Wang, Senthil Purushwalkam, Le Xue, Yingbo Zhou, Huan Wang, Silvio Savarese, Juan Carlos Niebles, Zeyuan Chen, Ran Xu, Caiming Xiong
-- Date: 2024-08-22. Link: https://arxiv.org/abs/2408.12590
+- Date: 2024-08-22. Links: https://arxiv.org/abs/2408.12590, https://arxiv.org/pdf/2408.12590
 - Architecture: video VAE + DiT with spatial and temporal attention
+- **Pretrained components:** the video VAE is adapted from a pretrained Stable Diffusion 2D image VAE (sd-vae-ft-mse) by adding causal 3D layers; T5 text encoder (per a secondary summary, *verify*)
 - Objective: latent diffusion
-- Data: over 13M video-text pairs with clipping, filtering and dense captioning
-- Compute: about 40 H100-days (VAE), 642 (DiT)
+- Data: over 13M video-text pairs; captions from the authors' video-language model; pipeline includes motion estimation and aesthetics scoring
+- Compute: about 40 H100-days (VAE), 642 (DiT); excludes pretraining of the image VAE and text encoder
 - Results/limits: over 14 s of 720p; competitive per authors; limits NR
 - Lesson: data pipeline and VAE are major costs
-- Compatibility: own VAE; text encoder likely pretrained (*verify*)
+- Compatibility: not usable as published under D-004 (pretrained VAE start and text encoder); its scoring steps fall under D-014 if pretrained
 
-### Open-Sora 2.0: Training a Commercial-Level Video Generation Model in $200k [F]
+### Open-Sora 2.0: Training a Commercial-Level Video Generation Model in $200k [INCOMPLETE: parts of full text]
 - Authors: Open-Sora Team (Xiangyu Peng et al.)
 - Date: 2025-03-12 (v3 2026-03-02). Link: https://arxiv.org/abs/2503.09642. Code: https://github.com/hpcaitech/Open-Sora (Apache-2.0)
 - Architecture: 11B hybrid dual/single-stream DiT, 3D RoPE, Video DC-AE (4×32×32) variant; T5-XXL and CLIP-L
@@ -56,7 +67,7 @@
 - Lesson: low resolution first; filter data hard; image-to-video adapts to higher resolution cheaply
 - Compatibility: low as is (Flux initialization, HunyuanVideo VAE start, pretrained text encoders, DINOv2 distillation)
 
-### Wan: Open and Advanced Large-Scale Video Generative Models [S]
+### Wan: Open and Advanced Large-Scale Video Generative Models [INCOMPLETE: abstract, secondary summaries]
 - Authors: Team Wan, Alibaba. Date: 2025-03-26. Link: https://arxiv.org/abs/2503.20314
 - Architecture: DiT with own spatio-temporal VAE; 1.3B and 14B
 - Objective: NR. Data: billions of images and videos. Compute: NR
@@ -64,7 +75,7 @@
 - Lesson: VAE design and data scale are central
 - Compatibility: study only; text encoder is likely pretrained (*verify*)
 
-### Scaling Rectified Flow Transformers for High-Resolution Image Synthesis [S]
+### Scaling Rectified Flow Transformers for High-Resolution Image Synthesis [INCOMPLETE: abstract]
 - Authors: Patrick Esser et al. Date: 2024-03-05. Link: https://arxiv.org/abs/2403.03206
 - Architecture: transformer with separate text and image weight streams
 - Objective: rectified flow with re-weighted noise scales
@@ -78,24 +89,28 @@
 - Data/compute: NR. Results: fewer-step sampling on image tasks. Limits: NR
 - Lesson and compatibility: baseline objective; fully usable
 
-### Stretching Each Dollar (MicroDiT) [S]
+### Stretching Each Dollar (MicroDiT) [INCOMPLETE: excerpts]
 - Authors: Vikash Sehwag, Xianghao Kong, Jingtao Li, Michael Spranger, Lingjuan Lyu
 - Date: 2024-07-22. Link: https://arxiv.org/abs/2407.15811. Code: https://github.com/SonyResearch/micro_diffusion
-- Architecture: 1.16B sparse DiT with deferred patch masking
-- Objective: diffusion. Data: 37M real and synthetic images
-- Compute: $1,890, 2.6 days on 8×H100
-- Results/limits: FID 12.7 on COCO; images only
+- Architecture: 1.16B sparse DiT with deferred patch masking; only this transformer is trained from scratch
+- **Pretrained components:** Stable Diffusion XL 4-channel VAE; DFN-5B CLIP text encoder
+- **Generated training data:** 15M of the 37M images are synthetic (JourneyDB, DiffusionDB), produced by other generative models
+- Objective: diffusion. Data: 22M real and 15M synthetic images
+- Compute: $1,890, 2.6 days on 8×H100; excludes training the VAE, text encoder and image generators
+- Results/limits: FID 12.7 on COCO; images only; authors report a critical benefit from synthetic images
 - Lesson: masking and progressive resolution cut cost
-- Compatibility: transformer trained from scratch; frozen VAE/text encoder likely pretrained (*verify*)
+- Compatibility: not usable as published under D-004; synthetic data is the open question D-015
 
-### Language Model Beats Diffusion (MAGVIT-v2) [S]
+### Language Model Beats Diffusion (MAGVIT-v2) [F]
 - Authors: Lijun Yu et al. Date: 2023-10-09. Link: https://arxiv.org/abs/2310.05737
-- Architecture: discrete image/video tokenizer with lookup-free quantization
-- Objective: masked language modelling over tokens. Data: ImageNet and Kinetics benchmarks. Compute: NR
-- Results/limits: authors report beating diffusion on those benchmarks; limits NR
-- Lesson: tokenizer quality can decide the outcome. Compatibility: method usable
+- Architecture: causal 3D CNN image/video tokenizer with lookup-free quantization; main results use a masked language model (non-autoregressive); an autoregressive variant is in the appendix
+- Training: reconstruction, GAN, **perceptual**, commitment and entropy losses; 3D weights inflated from a 2D tokenizer trained on ImageNet in the same setup
+- Data: ImageNet, Kinetics-600, UCF-101. Compute: NR
+- Results/limits: authors report beating diffusion on these benchmarks; 12 to 24 decoding steps for the masked video model, 1,280 for the autoregressive variant; no text-to-video results
+- Lesson: tokenizer quality can decide the outcome
+- Compatibility: quantizer and causal design reusable; the perceptual loss must be replaced under D-004
 
-### LTX-Video: Realtime Video Latent Diffusion [S]
+### LTX-Video: Realtime Video Latent Diffusion [INCOMPLETE: abstract, excerpt]
 - Authors: Yoav HaCohen et al. Date: 2024-12-30. Link: https://arxiv.org/abs/2501.00103
 - Architecture: high-compression video VAE with DiT; decoder does the final denoising step
 - Objective: latent diffusion. Data: NR. Compute: NR
@@ -130,9 +145,29 @@
 - Results/limits: authors report better motion coherence on pretrained models; from-scratch effect untested
 - Lesson: candidate for H6. Compatibility: under D-004, usable only with motion targets from ground truth or non-learned optical flow; the paper likely uses a pretrained flow model (*verify*)
 
+### DiT: Scalable Diffusion Models with Transformers [INCOMPLETE: abstract, excerpts]
+- Authors: William Peebles, Saining Xie. Date: 2022-12-19. Link: https://arxiv.org/abs/2212.09748
+- Architecture: transformer on latent image patches, replacing the U-Net. Objective: diffusion
+- Data: ImageNet, class-conditional. Compute: NR
+- Results/limits: authors report FID 2.27 at 256×256; images only
+- Lesson: baseline backbone. Compatibility: design usable; the VAE it uses must not be reused if pretrained (*verify*)
+
+### Flow Matching for Generative Modeling [INCOMPLETE: abstract, excerpts]
+- Authors: Yaron Lipman, Ricky T. Q. Chen, Heli Ben-Hamu, Maximilian Nickel, Matt Le. Date: 2022-10-06. Link: https://arxiv.org/abs/2210.02747
+- Architecture: model-agnostic. Objective: regression of vector fields along fixed probability paths
+- Data: ImageNet. Compute: NR
+- Results/limits: authors report better likelihood and sample quality than diffusion baselines; images only
+- Lesson and compatibility: objective candidate for E3; method usable
+
+### JiT: Back to Basics: Let Denoising Generative Models Denoise [INCOMPLETE: abstract, excerpts]
+- Authors: Tianhong Li, Kaiming He. Date: 2025-11-17. Link: https://arxiv.org/abs/2511.13720
+- Architecture: plain vision transformer on large raw-pixel patches, predicting clean data
+- Pretrained components: none reported; no tokenizer, pretraining or extra loss
+- Data: ImageNet at 256 and 512, class-conditional. Compute: NR
+- Results/limits: authors report competitive **image** results; **image-based only** (no video results in the parts read)
+- Lesson: candidate for R1 (H8). Compatibility: core method fits D-004
+
 ## Queued [Q] (links not opened this session)
-- DiT, Peebles & Xie, 2022: https://arxiv.org/abs/2212.09748
-- Flow Matching, Lipman et al., 2022: https://arxiv.org/abs/2210.02747
 - VBench, Huang et al., 2023: https://arxiv.org/abs/2311.17982
 - T5, Raffel et al., 2019: https://arxiv.org/abs/1910.10683
 - GLIDE (joint text encoder), Nichol et al., 2021: https://arxiv.org/abs/2112.10741

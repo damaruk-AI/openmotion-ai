@@ -3,15 +3,29 @@
 Figures checked December 2026. Quotas and prices change; verify before relying on them.
 
 ## Published reference points
-| Work | Reported compute | What it does not include |
+| Work | Reported compute (authors' figures) | What it does not include |
 |---|---|---|
 | Open-Sora 2.0 (11B video) | 4,160 H200 GPU-days (99,840 GPU-hours), $199.6k at $2/GPU-hour, one full run | Flux initialization, initial HunyuanVideo VAE, T5-XXL/CLIP, failed runs |
-| xGen-VideoSyn-1 | 40 H100-days (VAE) + 642 H100-days (DiT), about 16,400 GPU-hours | Data captioning, development runs |
-| MicroDiT (images only, 1.16B) | $1,890; 8×H100 for 2.6 days (about 500 GPU-hours) | Video; development runs |
+| xGen-VideoSyn-1 | 40 H100-days (VAE) + 642 H100-days (DiT), about 16,400 GPU-hours | Pretraining of the Stable Diffusion image VAE it adapts and of its T5 text encoder (per a secondary summary); data captioning; development runs |
+| MicroDiT (images only, 1.16B) | $1,890; 8×H100 for 2.6 days (about 500 GPU-hours) | Pretraining of its SDXL VAE and CLIP text encoder; generators of its 15M synthetic images; video; development runs |
 
-Scale check: at 60 T4-hours a week, 99,840 GPU-hours would take about 32 years even if a T4 were as fast as an H200, which it is far from.
+Scale check (arithmetic only, not a feasible plan): 99,840 GPU-hours at 60 T4-hours a week is about 32 years. A T4 is also far slower than an H200, and 16-bit weights for 11B parameters alone need about 22 GB, more than one 16 GB T4.
 
-**Conclusion:** free tiers support R1 and parts of R2 at most. A broad foundation model needs institutional or sponsored compute.
+**Hypothesis (untested until E6):** free tiers support R1 and parts of R2 at most, and a broad foundation model needs institutional or sponsored compute.
+
+## Text-encoder budget (provisional, untested)
+Rule of thumb (not verified here): training FLOPs ≈ 6 × parameters × tokens. Throughput assumption: 19.5 TFLOP/s on a T4 (30% of peak, as in the D2L figure below). Data loading and failed runs are excluded.
+
+| Encoder | Pretraining tokens | Provisional T4-hours |
+|---|---|---|
+| 10M parameters | 1 billion | about 0.9 |
+| 25M parameters | 1 billion | about 2.1 |
+| 25M parameters | 10 billion | about 21 |
+| BERT-base size | as BERT | about 400 (D2L estimate) |
+
+D2L source: https://d2l.ai/slides/pytorch/chapter_appendix-tools-for-deep-learning/hosted-notebooks.html
+
+Consequence: E5 is limited to encoders of at most 25M parameters and 1 billion pretraining tokens. Three seeds of pretraining take about 6.4 hours, leaving about 23.6 of the provisional 30 for nine generator runs (about 2.6 each). Whether such an encoder or such runs are enough is unknown. A BERT-base-size encoder is not budgeted.
 
 ## Sources to pursue, in order
 1. **Kaggle:** about 30 session-hours a week on 2×T4 (16 GB each), 12-hour sessions; quota floats.
@@ -22,7 +36,7 @@ Scale check: at 60 T4-hours a week, 99,840 GPU-hours would take about 32 years e
 6. **Community GPUs:** best for data processing, evaluation and independent small runs. Synchronous training over home internet is a research problem, not an assumption.
 
 ## Rules
-- Every experiment has a GPU-hour cap before it starts.
+- Every experiment has a GPU-hour cap before it starts. All caps and estimates are provisional until measured in E6.
 - Debug on CPU or tiny inputs first.
 - Cache latents and text embeddings.
 - A grant request states: question, measured throughput, hours needed, data rights, release plan.
