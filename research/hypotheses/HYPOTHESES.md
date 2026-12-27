@@ -1,6 +1,6 @@
 # Research Hypotheses
 
-All are untested; none is a result. Comparisons use equal GPU-hours and at least 3 seeds where affordable.
+All are untested; none is a result. Comparisons use equal GPU-hours, or equal training FLOPs where stated, and at least 3 seeds where affordable.
 
 | ID | Hypothesis | Rejected if | Test |
 |---|---|---|---|
