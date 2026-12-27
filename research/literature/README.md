@@ -167,6 +167,34 @@
 - Results/limits: authors report competitive **image** results; **image-based only** (no video results in the parts read)
 - Lesson: candidate for R1 (H8). Compatibility: core method fits D-004
 
+### U-JiT: Pixel-space video generation with U-JiT [F]
+- Authors: Théophane Vallaeys, Jakob Verbeek, Matthieu Cord. Date: 2026-11-04. Link: https://arxiv.org/abs/2611.04764
+- Architecture: U-shaped transformer with patch size varying by depth, JiT blocks in the middle
+- Objective: flow matching with clean-data prediction and velocity loss, plus LPIPS
+- Data: Kinetics-600, 8 FPS, 128 and 256 px. Compute: parameters and FLOPs per forward pass reported; total training time NR
+- **Pretrained components:** LPIPS training loss (U-JiT). Latent comparisons use pretrained Wan2.1, Wan2.2, LTX and Cosmos tokenizers
+- Results/limits: see ARCHITECTURE.md; removing LPIPS worsens results; not reproduced; table of patch sizes partly unreadable in text extraction
+- Lesson: progressive patch sizes are a candidate (H9). Compatibility: architecture usable; LPIPS must be removed under D-004
+
+### JVT: Just Video Transformer [F]
+- Authors: Jianjun Zhou, Hua Geng, Haoyu Guo. Date: 2026-11-16. Link: https://arxiv.org/abs/2611.18549
+- Architecture: plain large-patch DiT-style transformer on raw video
+- Objective: rectified flow with clean-data prediction, MSE only
+- Data: UCF-101, FaceForensics, SkyTimelapse, Taichi-HD (16 frames, 256 px); RealEstate10K for camera control
+- Compute: global batch 256 on 8 NVIDIA 80 GB GPUs, about 1 million updates; training time NR
+- **Pretrained components:** none for class or unconditional training ("from scratch"); camera task uses Pi3X depth targets
+- Results/limits: see ARCHITECTURE.md; FVD on 2,048 samples; baselines taken from other papers; no text-to-video
+- Lesson: simplest pixel-space video baseline. Compatibility: core method fits D-004
+
+### Cosmos Tokenizer [INCOMPLETE: project page read, paper not read]
+- Authors: Fitsum Reda, Jinwei Gu, Xian Liu, Songwei Ge, Ting-Chun Wang, Haoxiang Wang, Ming-Yu Liu (NVIDIA). Date: 2025 (cited as arXiv 2501.03575)
+- Link: https://research.nvidia.com/labs/cosmos-lab/cosmos-tokenizer/
+- Architecture: causal encoder-decoder on a 3D Haar wavelet input; continuous (autoencoder) and discrete (FSQ) variants
+- Objective: L1 and VGG-19 perceptual loss; then optical-flow and Gram losses; adversarial fine-tuning
+- Data: images and long videos (amount NR). Compute: NR
+- Results/limits: authors report better reconstruction than other tokenizers; reconstruction only
+- Compatibility: released weights and published losses are excluded by D-004; design ideas only. Code and model licences not checked
+
 ## Queued [Q] (links not opened this session)
 - VBench, Huang et al., 2023: https://arxiv.org/abs/2311.17982
 - T5, Raffel et al., 2019: https://arxiv.org/abs/1910.10683

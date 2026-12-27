@@ -13,6 +13,20 @@ Scale check (arithmetic only, not a feasible plan): 99,840 GPU-hours at 60 T4-ho
 
 **Hypothesis (untested until E6):** free tiers support R1 and parts of R2 at most, and a broad foundation model needs institutional or sponsored compute.
 
+## Pixel-space video reference points
+| Work | Reported by authors | Not reported |
+|---|---|---|
+| JVT-XL (679M) | 1.082 TFLOPs per forward; batch 256 on 8×80 GB GPUs, about 1M updates; inference peak 2.65 GiB for one clip | Training time, training memory |
+| U-JiT-B / XL (98M / 587M), 128 px | 265 GFLOPs / 1.3 TFLOPs per forward; batch 128, 600 epochs | Training time, memory, throughput |
+
+**Rough estimates, not reproductions** (assumptions: training costs 3× the forward FLOPs; 19.5 TFLOP/s per T4; data loading, loss networks and failures excluded):
+- JVT-XL full run: about 8.3×10²⁰ FLOPs, about 12,000 T4-hours.
+- U-JiT-B: about 2,700 T4-hours; XL: about 13,000. These also assume about 390,000 Kinetics-600 training clips, a figure from memory, not taken from the U-JiT paper.
+- A 265 GFLOP model costs about 11 T4-hours per million training samples.
+- **Memory:** training 679M parameters needs about 13.6 GB for weights, gradients, AdamW state and an EMA copy at 32-bit, before activations. An XL model is unlikely to fit one T4.
+
+The published scales are far beyond the provisional caps. R1 comparisons must use much smaller models, and published rankings may not hold at that size.
+
 ## Text-encoder budget (provisional, untested)
 Rule of thumb (not verified here): training FLOPs ≈ 6 × parameters × tokens. Throughput assumption: 19.5 TFLOP/s on a T4 (30% of peak, as in the D2L figure below). Data loading and failed runs are excluded.
 

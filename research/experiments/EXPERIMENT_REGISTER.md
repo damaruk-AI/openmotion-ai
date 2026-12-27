@@ -14,9 +14,24 @@ None has run. All caps are **provisional and untested**: they are spending limit
 | E5 | Text encoder routes (encoder at most 25M parameters, 1B pretraining tokens) | Held-out prompt accuracy | 30 | E3 | Planned |
 | E8 | Motion target; physics and identity probes | Probe scores | 20 | E4 | Planned |
 | E9 | Image-first vs video-only | Quality at equal hours | 20 | E3 | Planned |
-| E10 | Raw-pixel (JiT-style) vs latent generator | Quality at equal hours, counting tokenizer training | Set after E6 | E2, E6 | Planned |
+| E10 | Latent (A) vs plain pixel (B) vs hierarchical pixel (C) | Quality at equal training FLOPs, counting tokenizer training | Set after E6 | E2, E6 | Planned |
+| E11 | B vs C ablation: skips, patch hierarchy; MSE vs MSE plus non-learned frequency loss | Detail, motion and cost per variant, at matched FLOPs, parameters and peak memory | Set after E6 | E6 | Planned |
 
-Run order: E0, E1, E6, E7, E2, E10, E3, E4, E5, then E8 and E9.
+Run order: E0, E1, E6, E7, E2, E11, E10, E3, E4, E5, then E8 and E9.
+
+## Measurements for E2, E10 and E11
+Fix data, splits, seeds, resolution, frame count and sampling steps before running. Use at least 3 seeds where affordable and report the spread.
+
+| Measure | How it is measured |
+|---|---|
+| Reconstruction (A tokenizer) | PSNR and SSIM on held-out clips; LPIPS for evaluation only |
+| Detail preservation (all arms) | Ratio of generated to real high-frequency spectral power (1.0 is a match); PSNR of the clean prediction at fixed noise levels, compared within pixel arms only |
+| Temporal consistency | Trajectory error on synthetic data; flicker and warping error, reported with motion amount |
+| FVD and FID | Fixed sample count and feature networks, evaluation only; FVD for clips, FID for single frames; our values only, not against published ones |
+| Training FLOPs | Counted per step × steps, including the tokenizer for A |
+| Peak memory | Maximum allocated, for training and for sampling |
+| Throughput | Training samples per second; seconds per generated clip |
+| Parameters | Total across every trained component |
 
 ## Entry template
 ID, date, hypothesis, commit, config, seed, data manifest, hardware, GPU-hours, result, failures, decision.
