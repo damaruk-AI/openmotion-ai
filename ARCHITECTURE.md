@@ -94,6 +94,8 @@ FVD and FID use pretrained networks for evaluation only. Numbers from different 
 ### R1 scale
 At 64×64 (arithmetic): B with 8×8×4 patches on 16 frames gives 256 tokens of 768 values. C has the same main level but 65,536 tokens at a 1×1×1 finest level, so windowed attention is needed. A with 4×8×8 compression on 17 frames and 1×2×2 patches gives 80 tokens.
 
+JiT found that the prediction target mattered greatly at 768 values per patch (ImageNet 256×256) but little at 48 (64×64). Patch size and prediction target should therefore be tested together at our scale.
+
 E10 compares A, B and C at equal training FLOPs; E11 isolates the hierarchy and the loss. Text conditioning is a later, separate step with our own encoder.
 
 ## Main tension

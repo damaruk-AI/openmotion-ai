@@ -5,9 +5,9 @@ Figures checked December 2026. Quotas and prices change; verify before relying o
 ## Published reference points
 | Work | Reported compute (authors' figures) | What it does not include |
 |---|---|---|
-| Open-Sora 2.0 (11B video) | 4,160 H200 GPU-days (99,840 GPU-hours), $199.6k at $2/GPU-hour, one full run | Flux initialization, initial HunyuanVideo VAE, T5-XXL/CLIP, failed runs |
+| Open-Sora 2.0 (11B video) | 4,160 H200 GPU-days (99,840 GPU-hours), $199.6k at $2/GPU-hour, one full run | Flux initialization, initial HunyuanVideo VAE, T5-XXL/CLIP, DC-AE training and adaptation, captioning, failed runs |
 | xGen-VideoSyn-1 | 40 H100-days (VAE) + 642 H100-days (DiT), about 16,400 GPU-hours | Pretraining of the Stable Diffusion image VAE it adapts and of its T5 text encoder (per a secondary summary); data captioning; development runs |
-| MicroDiT (images only, 1.16B) | $1,890; 8×H100 for 2.6 days (about 500 GPU-hours) | Pretraining of its SDXL VAE and CLIP text encoder; generators of its 15M synthetic images; video; development runs |
+| MicroDiT (images only, 1.16B) | $1,890; 8×H100 for 2.6 days (about 500 GPU-hours) | Pretraining of its SDXL VAE and CLIP text encoder; precomputing latents and embeddings; generators of its 15M synthetic images; video; development runs |
 
 Scale check (arithmetic only, not a feasible plan): 99,840 GPU-hours at 60 T4-hours a week is about 32 years. A T4 is also far slower than an H200, and 16-bit weights for 11B parameters alone need about 22 GB, more than one 16 GB T4.
 
@@ -23,6 +23,8 @@ Scale check (arithmetic only, not a feasible plan): 99,840 GPU-hours at 60 T4-ho
 - JVT-XL full run: about 8.3×10²⁰ FLOPs, about 12,000 T4-hours.
 - U-JiT-B: about 2,700 T4-hours; XL: about 13,000. These also assume about 390,000 Kinetics-600 training clips, a figure from memory, not taken from the U-JiT paper.
 - A 265 GFLOP model costs about 11 T4-hours per million training samples.
+- The 3× factor is the same approximation DiT uses for training compute.
+- Image references on the same basis: MicroDiT (3.45×10²⁰ FLOPs, reported) about 4,900 T4-hours; DiT-XL/2 at 256 px for 7M steps about 9,100; JiT-B/16 for 600 epochs about 800, assuming 1.28M ImageNet images (from memory).
 - **Memory:** training 679M parameters needs about 13.6 GB for weights, gradients, AdamW state and an EMA copy at 32-bit, before activations. An XL model is unlikely to fit one T4.
 
 The published scales are far beyond the provisional caps. R1 comparisons must use much smaller models, and published rankings may not hold at that size.

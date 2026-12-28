@@ -42,7 +42,7 @@ The entries below are expectations, not tested results, and not legal advice.
 | | Option A: strict prohibition | Option B: conditional permission |
 |---|---|---|
 | Rule | No such media in any training set | Allowed only if every condition below is met |
-| Technical | Clearer from-scratch claim; no inherited generator artifacts or biases. Enforcing it on web data may need detectors, which D-014 does not currently allow | May add controllable variety; MicroDiT authors report a benefit for images. Risks passing a generator’s knowledge and errors into our weights, close in effect to distillation; needs ablation against real-only data |
+| Technical | Clearer from-scratch claim; no inherited generator artifacts or biases. Enforcing it on web data may need detectors, which D-014 does not currently allow | May add controllable variety; For images, MicroDiT reports better CLIP score and GPT-4o-judged preference, with FID and GenEval about unchanged. Risks passing a generator’s knowledge and errors into our weights, close in effect to distillation; needs ablation against real-only data |
 | Licensing | Avoids dependence on generator terms, though real data still needs clearance | Each generator’s terms must permit training on outputs; licence of each generated dataset must be checked; copyright status of outputs can be unclear and vary by country |
 | Data availability | Smaller pool; loses generated datasets such as JourneyDB and DiffusionDB (licences not checked); effect on anime and 3D unknown | Larger pool, possibly useful where licensed real data is scarce; how much is rights-clear is unknown |
 

@@ -8,12 +8,14 @@
 
 "NR" = not reviewed yet; it does not mean the paper omits it. Notes marked *verify* are unconfirmed. Every result below is the authors' claim: OPENMOTION has reproduced none of them. Retrieved December 2026.
 
-## Priority ten: 1 read in full, 9 incomplete
+Detailed audit records are in [audit/](audit/).
+
+## Priority ten: 2 read in full, 8 incomplete
 | Paper | Status |
 |---|---|
 | MAGVIT-v2 | [F] |
 | Open-Sora 2.0 | INCOMPLETE |
-| MicroDiT | INCOMPLETE |
+| MicroDiT | [F] |
 | Rectified flow transformers (SD3) | INCOMPLETE |
 | DiT | INCOMPLETE |
 | Latte | INCOMPLETE |
@@ -56,7 +58,7 @@
 - Lesson: data pipeline and VAE are major costs
 - Compatibility: not usable as published under D-004 (pretrained VAE start and text encoder); its scoring steps fall under D-014 if pretrained
 
-### Open-Sora 2.0: Training a Commercial-Level Video Generation Model in $200k [INCOMPLETE: parts of full text]
+### Open-Sora 2.0: Training a Commercial-Level Video Generation Model in $200k [INCOMPLETE: main text; appendices B to I not received]
 - Authors: Open-Sora Team (Xiangyu Peng et al.)
 - Date: 2025-03-12 (v3 2026-03-02). Link: https://arxiv.org/abs/2503.09642. Code: https://github.com/hpcaitech/Open-Sora (Apache-2.0)
 - Architecture: 11B hybrid dual/single-stream DiT, 3D RoPE, Video DC-AE (4×32×32) variant; T5-XXL and CLIP-L
@@ -65,7 +67,7 @@
 - Compute: 4,160 H200 GPU-days, $199.6k at $2/hour
 - Results/limits: authors report parity with leading models on human preference and VBench; 5 s at up to 768 px; artifacts, physics errors, high-compression adaptation issues
 - Lesson: low resolution first; filter data hard; image-to-video adapts to higher resolution cheaply
-- Compatibility: low as is (Flux initialization, HunyuanVideo VAE start, pretrained text encoders, DINOv2 distillation)
+- Compatibility: low as is (Flux initialization, HunyuanVideo VAE start, pretrained text encoders, LPIPS and DINOv2 in autoencoder training). Audit: audit/open-sora-2.0.md
 
 ### Wan: Open and Advanced Large-Scale Video Generative Models [INCOMPLETE: abstract, secondary summaries]
 - Authors: Team Wan, Alibaba. Date: 2025-03-26. Link: https://arxiv.org/abs/2503.20314
@@ -89,7 +91,7 @@
 - Data/compute: NR. Results: fewer-step sampling on image tasks. Limits: NR
 - Lesson and compatibility: baseline objective; fully usable
 
-### Stretching Each Dollar (MicroDiT) [INCOMPLETE: excerpts]
+### Stretching Each Dollar (MicroDiT) [F]
 - Authors: Vikash Sehwag, Xianghao Kong, Jingtao Li, Michael Spranger, Lingjuan Lyu
 - Date: 2024-07-22. Link: https://arxiv.org/abs/2407.15811. Code: https://github.com/SonyResearch/micro_diffusion
 - Architecture: 1.16B sparse DiT with deferred patch masking; only this transformer is trained from scratch
@@ -97,9 +99,9 @@
 - **Generated training data:** 15M of the 37M images are synthetic (JourneyDB, DiffusionDB), produced by other generative models
 - Objective: diffusion. Data: 22M real and 15M synthetic images
 - Compute: $1,890, 2.6 days on 8×H100; excludes training the VAE, text encoder and image generators
-- Results/limits: FID 12.7 on COCO; images only; authors report a critical benefit from synthetic images
+- Results/limits: FID 12.7 on COCO; images only; synthetic data left FID and GenEval about unchanged and improved CLIP score and GPT-4o-judged preference
 - Lesson: masking and progressive resolution cut cost
-- Compatibility: not usable as published under D-004; synthetic data is the open question D-015
+- Compatibility: not usable as published under D-004; synthetic data is the open question D-015. Audit: audit/microdit.md
 
 ### Language Model Beats Diffusion (MAGVIT-v2) [F]
 - Authors: Lijun Yu et al. Date: 2023-10-09. Link: https://arxiv.org/abs/2310.05737
@@ -145,12 +147,12 @@
 - Results/limits: authors report better motion coherence on pretrained models; from-scratch effect untested
 - Lesson: candidate for H6. Compatibility: under D-004, usable only with motion targets from ground truth or non-learned optical flow; the paper likely uses a pretrained flow model (*verify*)
 
-### DiT: Scalable Diffusion Models with Transformers [INCOMPLETE: abstract, excerpts]
+### DiT: Scalable Diffusion Models with Transformers [INCOMPLETE: conference main text; appendix not read]
 - Authors: William Peebles, Saining Xie. Date: 2022-12-19. Link: https://arxiv.org/abs/2212.09748
 - Architecture: transformer on latent image patches, replacing the U-Net. Objective: diffusion
 - Data: ImageNet, class-conditional. Compute: NR
 - Results/limits: authors report FID 2.27 at 256×256; images only
-- Lesson: baseline backbone. Compatibility: design usable; the VAE it uses must not be reused if pretrained (*verify*)
+- Lesson: baseline backbone. Compatibility: design usable; its pretrained Stable Diffusion VAE is excluded. Audit: audit/dit.md
 
 ### Flow Matching for Generative Modeling [INCOMPLETE: abstract, excerpts]
 - Authors: Yaron Lipman, Ricky T. Q. Chen, Heli Ben-Hamu, Maximilian Nickel, Matt Le. Date: 2022-10-06. Link: https://arxiv.org/abs/2210.02747
@@ -159,13 +161,13 @@
 - Results/limits: authors report better likelihood and sample quality than diffusion baselines; images only
 - Lesson and compatibility: objective candidate for E3; method usable
 
-### JiT: Back to Basics: Let Denoising Generative Models Denoise [INCOMPLETE: abstract, excerpts]
+### JiT: Back to Basics: Let Denoising Generative Models Denoise [F]
 - Authors: Tianhong Li, Kaiming He. Date: 2025-11-17. Link: https://arxiv.org/abs/2511.13720
 - Architecture: plain vision transformer on large raw-pixel patches, predicting clean data
 - Pretrained components: none reported; no tokenizer, pretraining or extra loss
-- Data: ImageNet at 256 and 512, class-conditional. Compute: NR
-- Results/limits: authors report competitive **image** results; **image-based only** (no video results in the parts read)
-- Lesson: candidate for R1 (H8). Compatibility: core method fits D-004
+- Data: ImageNet at 256 and 512 (1024 also tested), class-conditional. Compute: parameters and forward FLOPs reported; training time NR
+- Results/limits: authors report competitive **image** results; **image-based only** (the paper has no video experiments)
+- Lesson: candidate for R1 (H8). Compatibility: core method fits D-004. Audit: audit/jit.md
 
 ### U-JiT: Pixel-space video generation with U-JiT [F]
 - Authors: Théophane Vallaeys, Jakob Verbeek, Matthieu Cord. Date: 2026-11-04. Link: https://arxiv.org/abs/2611.04764
