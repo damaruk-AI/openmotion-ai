@@ -1,0 +1,58 @@
+# Compute Plan
+
+Figures checked December 2026. Quotas and prices change; verify before relying on them.
+
+## Published reference points
+| Work | Reported compute (authors' figures) | What it does not include |
+|---|---|---|
+| Open-Sora 2.0 (11B video) | 4,160 H200 GPU-days (99,840 GPU-hours), $199.6k at $2/GPU-hour, one full run | Flux initialization, initial HunyuanVideo VAE, T5-XXL/CLIP, DC-AE training and adaptation, captioning, failed runs |
+| xGen-VideoSyn-1 | 40 H100-days (VAE) + 642 to 672 H100-days (DiT; the paper gives both), about 16,400 to 17,100 GPU-hours | Pretraining of the Stable Diffusion image VAE it adapts, the PixArt-α initialization and T5; data captioning; development runs |
+| MicroDiT (images only, 1.16B) | $1,890; 8×H100 for 2.6 days (about 500 GPU-hours) | Pretraining of its SDXL VAE and CLIP text encoder; precomputing latents and embeddings; generators of its 15M synthetic images; video; development runs |
+
+Scale check (arithmetic only, not a feasible plan): 99,840 GPU-hours at 60 T4-hours a week is about 32 years. A T4 is also far slower than an H200, and 16-bit weights for 11B parameters alone need about 22 GB, more than one 16 GB T4.
+
+**Hypothesis (untested until E6):** free tiers support R1 and parts of R2 at most, and a broad foundation model needs institutional or sponsored compute.
+
+## Pixel-space video reference points
+| Work | Reported by authors | Not reported |
+|---|---|---|
+| JVT-XL (679M) | 1.082 TFLOPs per forward; batch 256 on 8×80 GB GPUs, about 1M updates; inference peak 2.65 GiB for one clip | Training time, training memory |
+| U-JiT-B / XL (98M / 587M), 128 px | 265 GFLOPs / 1.3 TFLOPs per forward; batch 128, 600 epochs | Training time, memory, throughput |
+
+**Rough estimates, not reproductions** (assumptions: training costs 3× the forward FLOPs; 19.5 TFLOP/s per T4; data loading, loss networks and failures excluded):
+- JVT-XL full run: about 8.3×10²⁰ FLOPs, about 12,000 T4-hours.
+- U-JiT-B: about 2,700 T4-hours; XL: about 13,000. These also assume about 390,000 Kinetics-600 training clips, a figure from memory, not taken from the U-JiT paper.
+- A 265 GFLOP model costs about 11 T4-hours per million training samples.
+- The 3× factor is the same approximation DiT uses for training compute.
+- Image references on the same basis: MicroDiT (3.45×10²⁰ FLOPs, reported) about 4,900 T4-hours; DiT-XL/2 at 256 px for 7M steps about 9,100; JiT-B/16 for 600 epochs about 800, assuming 1.28M ImageNet images (from memory).
+- **Memory:** training 679M parameters needs about 13.6 GB for weights, gradients, AdamW state and an EMA copy at 32-bit, before activations. An XL model is unlikely to fit one T4.
+
+The published scales are far beyond the provisional caps. R1 comparisons must use much smaller models, and published rankings may not hold at that size.
+
+## Text-encoder budget (provisional, untested)
+Rule of thumb (not verified here): training FLOPs ≈ 6 × parameters × tokens. Throughput assumption: 19.5 TFLOP/s on a T4 (30% of peak, as in the D2L figure below). Data loading and failed runs are excluded.
+
+| Encoder | Pretraining tokens | Provisional T4-hours |
+|---|---|---|
+| 10M parameters | 1 billion | about 0.9 |
+| 25M parameters | 1 billion | about 2.1 |
+| 25M parameters | 10 billion | about 21 |
+| BERT-base size | as BERT | about 400 (D2L estimate) |
+
+D2L source: https://d2l.ai/slides/pytorch/chapter_appendix-tools-for-deep-learning/hosted-notebooks.html
+
+Consequence: E5 is limited to encoders of at most 25M parameters and 1 billion pretraining tokens. Three seeds of pretraining take about 6.4 hours, leaving about 23.6 of the provisional 30 for nine generator runs (about 2.6 each). Whether such an encoder or such runs are enough is unknown. A BERT-base-size encoder is not budgeted.
+
+## Sources to pursue, in order
+1. **Kaggle:** about 30 session-hours a week on 2×T4 (16 GB each), 12-hour sessions; quota floats.
+2. **Home institution:** find a faculty supervisor; ask about department or HPC GPUs.
+3. **IndiaAI Compute Portal** (https://compute.indiaai.gov.in): students and researchers can apply; secondary sources report about ₹65/GPU-hour, subsidy up to 40%, and faculty verification for smaller unsubsidised requests. Confirm on the portal. At ₹65, 1,000 GPU-hours is ₹65,000 before subsidy.
+4. **Google TPU Research Cloud:** free TPU quota for accepted researchers who share results; VMs and storage are billed. Needs a TPU-compatible code path.
+5. **Cloud research/student credits and sponsors:** apply once E6 gives measured numbers.
+6. **Community GPUs:** best for data processing, evaluation and independent small runs. Synchronous training over home internet is a research problem, not an assumption.
+
+## Rules
+- Every experiment has a GPU-hour cap before it starts. All caps and estimates are provisional until measured in E6.
+- Debug on CPU or tiny inputs first.
+- Cache latents and text embeddings.
+- A grant request states: question, measured throughput, hours needed, data rights, release plan.
