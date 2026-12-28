@@ -6,7 +6,7 @@ Figures checked December 2026. Quotas and prices change; verify before relying o
 | Work | Reported compute (authors' figures) | What it does not include |
 |---|---|---|
 | Open-Sora 2.0 (11B video) | 4,160 H200 GPU-days (99,840 GPU-hours), $199.6k at $2/GPU-hour, one full run | Flux initialization, initial HunyuanVideo VAE, T5-XXL/CLIP, DC-AE training and adaptation, captioning, failed runs |
-| xGen-VideoSyn-1 | 40 H100-days (VAE) + 642 H100-days (DiT), about 16,400 GPU-hours | Pretraining of the Stable Diffusion image VAE it adapts and of its T5 text encoder (per a secondary summary); data captioning; development runs |
+| xGen-VideoSyn-1 | 40 H100-days (VAE) + 642 to 672 H100-days (DiT; the paper gives both), about 16,400 to 17,100 GPU-hours | Pretraining of the Stable Diffusion image VAE it adapts, the PixArt-α initialization and T5; data captioning; development runs |
 | MicroDiT (images only, 1.16B) | $1,890; 8×H100 for 2.6 days (about 500 GPU-hours) | Pretraining of its SDXL VAE and CLIP text encoder; precomputing latents and embeddings; generators of its 15M synthetic images; video; development runs |
 
 Scale check (arithmetic only, not a feasible plan): 99,840 GPU-hours at 60 T4-hours a week is about 32 years. A T4 is also far slower than an H200, and 16-bit weights for 11B parameters alone need about 22 GB, more than one 16 GB T4.

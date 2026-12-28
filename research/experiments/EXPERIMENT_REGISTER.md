@@ -9,7 +9,7 @@ None has run. All caps are **provisional and untested**: they are spending limit
 | E6 | Throughput and memory benchmark on T4 | GPU-hours per training step by size | 2 | E1 | Planned |
 | E7 | Checkpoint and resume across sessions | Identical loss curve within tolerance | 3 | E1 | Planned |
 | E2 | Tokenizer comparison | Reconstruction and latent size table | 20 | E6 | Planned |
-| E3 | Diffusion vs rectified flow | Quality vs sampling steps | 20 | E2 | Planned |
+| E3 | Diffusion vs rectified flow (uniform and logit-normal timesteps) | Quality vs sampling steps | 20 | E2 | Planned |
 | E4 | Factorized vs full attention | Quality and coherence per GPU-hour | 30 | E3 | Planned |
 | E5 | Text encoder routes (encoder at most 25M parameters, 1B pretraining tokens) | Held-out prompt accuracy | 30 | E3 | Planned |
 | E8 | Motion target; physics and identity probes | Probe scores | 20 | E4 | Planned |

@@ -16,7 +16,7 @@ Under D-004, tokenizer training cannot use pretrained perceptual losses such as 
 ## Generative core
 | Option | For | Against | Reference |
 |---|---|---|---|
-| DiT, factorized space/time attention | Cheaper per step | May weaken motion coherence | Latte |
+| DiT, factorized space/time attention | Cheaper per step | May weaken motion coherence (untested: Latte has no full-attention baseline) | Latte |
 | DiT, full 3D attention | Direct long-range mixing | Cost grows quadratically with tokens | Open-Sora 2.0 |
 | Space-time U-Net | Generates whole clip in one pass | Published design builds on a pretrained image model | Lumiere |
 | Transformer over discrete tokens (masked or autoregressive) | Masked decoding needs few steps (12 to 24 for video) | Needs a strong tokenizer; autoregressive decoding is slow (1,280 steps) | MAGVIT-v2 |
@@ -25,7 +25,7 @@ Under D-004, tokenizer training cannot use pretrained perceptual losses such as 
 | Option | Note |
 |---|---|
 | Diffusion (noise or v prediction) | Well understood baseline |
-| Rectified flow / flow matching | Simple velocity target; used by Open-Sora 2.0; SD3 study favours re-weighted timestep sampling for images |
+| Rectified flow / flow matching | Simple velocity target; used by Open-Sora 2.0; SD3 study favours logit-normal timestep sampling for images; with uniform sampling rectified flow ranked below the ε/linear diffusion baseline there |
 
 ## Text conditioning (all from scratch)
 | Option | Note |
@@ -85,7 +85,7 @@ Its design ideas (causal, wavelet input, factorized space/time layers) can be st
 |---|---|---|---|
 | JiT | **Images only** (ImageNet) | Yes | None in the core method |
 | U-JiT | Video | Yes | LPIPS loss; latent baselines use pretrained Wan, LTX and Cosmos tokenizers |
-| JVT | Video | Yes | Latte baseline likely uses a pretrained VAE (third-party report); camera task uses Pi3X |
+| JVT | Video | Yes | Latte baseline uses the Stable Diffusion 1.4 VAE; camera task uses Pi3X |
 | MAGVIT-v2 | Video prediction and class-conditional; images | Yes | Perceptual loss |
 | Cosmos Tokenizer | **Video reconstruction only** | Tokenizer only | VGG-19 and flow losses |
 
