@@ -29,6 +29,22 @@ Scale check (arithmetic only, not a feasible plan): 99,840 GPU-hours at 60 T4-ho
 
 The published scales are far beyond the provisional caps. R1 comparisons must use much smaller models, and published rankings may not hold at that size.
 
+## E10 and E11 budget (estimate, untested)
+Our plan uses about 33M parameters and 256 tokens. Planning figure: about 6 GFLOPs per forward (recalled from the DiT paper's small model; its appendix was not read), so 1×10¹⁷ FLOPs is about 87,000 steps at batch 64.
+
+| Item | FLOPs | T4-hours at 19.5 TFLOP/s | T4-hours at 5 TFLOP/s |
+|---|---|---|---|
+| Learning-rate pilots | 8×10¹⁶ | 1.1 | 4.4 |
+| Noise pilot | 6×10¹⁶ | 0.9 | 3.3 |
+| E10 full runs (9) | 9×10¹⁷ | 12.8 | 50 |
+| E11 new runs (9) | 9×10¹⁷ | 12.8 | 50 |
+| Total | 1.94×10¹⁸ | 28 | 108 |
+| Total with 50% headroom | | 41 | 162 |
+
+19.5 TFLOP/s is probably optimistic for a small model; 5 is a pessimistic guess. Neither is measured. At 30 quota hours a week on one T4 this is about 1.4 to 5.4 weeks.
+
+**Limits:** single 16 GB GPUs, sessions of about 12 hours (secondary source), a floating weekly quota, no multi-node training. Hence: checkpointing is mandatory, data is generated on the fly, and nothing larger than this scale is claimed.
+
 ## Text-encoder budget (provisional, untested)
 Rule of thumb (not verified here): training FLOPs ≈ 6 × parameters × tokens. Throughput assumption: 19.5 TFLOP/s on a T4 (30% of peak, as in the D2L figure below). Data loading and failed runs are excluded.
 

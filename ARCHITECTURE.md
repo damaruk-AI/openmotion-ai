@@ -92,11 +92,11 @@ Its design ideas (causal, wavelet input, factorized space/time layers) can be st
 FVD and FID use pretrained networks for evaluation only. Numbers from different papers, datasets or sample counts are not comparable.
 
 ### R1 scale
-At 64×64 (arithmetic): B with 8×8×4 patches on 16 frames gives 256 tokens of 768 values. C has the same main level but 65,536 tokens at a 1×1×1 finest level, so windowed attention is needed. A with 4×8×8 compression on 17 frames and 1×2×2 patches gives 80 tokens.
+At 64×64 and 16 frames (arithmetic): B with 4×8×8 patches (time, height, width) gives 256 tokens of 768 values. A with a 4×4×4 tokenizer and 1×2×2 patches also gives 256 tokens. C shares B's main level and has 16,384 tokens at a 2×2×1 (height, width, time) outer level, so windowed attention is needed.
 
 JiT found that the prediction target mattered greatly at 768 values per patch (ImageNet 256×256) but little at 48 (64×64). Patch size and prediction target should therefore be tested together at our scale.
 
-E10 compares A, B and C at equal training FLOPs; E11 isolates the hierarchy and the loss. Text conditioning is a later, separate step with our own encoder.
+E10 compares A, B and C at equal parameters and training FLOPs; E11 isolates the hierarchy and the loss. See research/evaluations/E10_E11_PROTOCOL.md. Text conditioning is a later, separate step with our own encoder.
 
 ## Main tension
 Strong published results usually reuse pretrained parts. Open-Sora 2.0 initialized its generator from Flux, started from the HunyuanVideo VAE and used T5-XXL and CLIP. Our rules exclude all of these, so **their reported quality and cost do not transfer to us.**
