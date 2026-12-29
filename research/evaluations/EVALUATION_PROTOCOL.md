@@ -6,6 +6,7 @@
 - Report GPU-hours, parameters, sampling steps and resolution with every score.
 - Compare only at equal settings. Report failures and negative results.
 - E10 and E11 follow [E10_E11_PROTOCOL.md](E10_E11_PROTOCOL.md), which takes precedence for them.
+- Results on synthetic benchmarks are not evidence of real-world video-generation capability.
 
 ## Measures
 | Area | Measure | Caveat |
@@ -22,7 +23,7 @@
 Allowed for evaluation only. Each report names every evaluator and its version. Their outputs are never used as training losses, rewards or distillation targets.
 
 ## Baselines
-Repeat the last given frame (or the first frame when none is given), nearest training clip (also detects memorization), previous best internal model.
+Repeat the last given frame (or the first frame when none is given), constant-velocity extrapolation where positions are known, nearest training clip (also detects memorization), previous best internal model.
 
 ## Gates
 A change is adopted if it improves the target measure across seeds without a clear loss in motion amount or prompt following.
