@@ -43,6 +43,8 @@ Our plan uses about 33M parameters and 256 tokens. Planning figure: about 6 GFLO
 
 19.5 TFLOP/s is probably optimistic for a small model; 5 is a pessimistic guess. Neither is measured. At 30 quota hours a week on one T4 this is about 1.5 to 5.7 weeks.
 
+**Caps versus estimate:** the caps are 70 T4-hours for E10 (including pilots) and 50 for E11, each a total across all candidates, 120 together. The estimate with headroom splits into E10 25–97 and E11 19–75, so the slow case exceeds both caps. The protocol (section 12) then lowers the per-run FLOPs equally for all arms before the full runs: none needed at 6.25 TFLOP/s or faster; 8×10¹⁶ at 5 TFLOP/s; no start below about 1.9 TFLOP/s.
+
 **Limits:** single 16 GB GPUs, sessions of about 12 hours (secondary source), a floating weekly quota, no multi-node training. Hence: checkpointing is mandatory, data is generated on the fly, and nothing larger than this scale is claimed.
 
 ## Text-encoder budget (provisional, untested)

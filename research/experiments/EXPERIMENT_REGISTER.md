@@ -1,6 +1,6 @@
 # Experiment Register
 
-None has run. All caps are **provisional and untested**: they are spending limits, not performance estimates, and are revised after E6. One GPU-hour here means one T4 for one hour. Code starts only after R0 approval. All experiments follow D-004.
+None has run. All caps are **provisional and untested**: they are spending limits, not performance estimates, and are revised after E6. One GPU-hour here means one T4 for one hour. A cap covers the whole experiment, not each candidate or seed. Code starts only after R0 approval. All experiments follow D-004.
 
 | ID | Experiment | Output | Provisional GPU-hour cap | Depends on | Status |
 |---|---|---|---|---|---|
@@ -14,12 +14,12 @@ None has run. All caps are **provisional and untested**: they are spending limit
 | E5 | Text encoder routes (encoder at most 25M parameters, 1B pretraining tokens) | Held-out prompt accuracy | 30 | E3 | Planned |
 | E8 | Motion target; physics and identity probes | Probe scores | 20 | E4 | Planned |
 | E9 | Image-first vs video-only | Quality at equal hours | 20 | E3 | Planned |
-| E10 | Latent (A) vs plain pixel (B) vs hierarchical pixel (C), incl. pilots | Screening outcome for H8 | 70 | E2, E6, E7 | Planned |
-| E11 | Hierarchy, skip and wavelet-loss ablation | Screening outcomes for H9, H10 | 50 | E10 | Planned |
+| E10 | Latent (A) vs plain pixel (B) vs hierarchical pixel (C), incl. pilots | Screening outcome for H8 | 70 total | E2, E6, E7 | Planned |
+| E11 | Hierarchy, skip and wavelet-loss ablation | Screening outcomes for H9, H10 | 50 total | E10 | Planned |
 
 Run order: E0, E1, E6, E7, E2, E10, E11, E3, E4, E5, then E8 and E9.
 
-E10 and E11 design, metrics and decision rules: [E10_E11_PROTOCOL.md](../evaluations/E10_E11_PROTOCOL.md). Their results apply to the synthetic benchmark only.
+E10 and E11 design, metrics, decision rules and the budget-reduction rule: [E10_E11_PROTOCOL.md](../evaluations/E10_E11_PROTOCOL.md). Their results apply to the synthetic benchmark only.
 
 ## Measurements for E2, E10 and E11
 Fix data, splits, seeds, resolution, frame count and sampling steps before running. Use at least 3 seeds where affordable and report the spread. Exact formulas for E10 and E11 are in the protocol.
