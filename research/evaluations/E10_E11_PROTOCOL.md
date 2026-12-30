@@ -1,8 +1,21 @@
 # E10 and E11 Protocol
 
-**Status (29 December 2026):** experimental direction and numerical thresholds **provisionally approved** by the owner. The 5% non-inferiority and 10% winner margins stay provisional until pilot evidence exists. **Not yet frozen.** Nothing has been run. R0 and R1 are not approved. D-008 is open. **(prov.)** marks a provisional value. **[E]** marks our estimate.
+**Status (30 December 2026):** **structure frozen** at the owner's direction (section 0). Values listed there remain adjustable. Nothing has been run or implemented. R0 and R1 are not approved. D-008 is open. **(prov.)** marks a provisional value. **[E]** marks our estimate.
 
 **Scope warning:** passing any part of this protocol shows performance on this synthetic benchmark only. It does **not** show real-world video-generation capability.
+
+## 0. What is frozen and what is not
+**Frozen:** the question and the three arms; data generator and splits; prediction task; generator objective and screening seeds; metric definitions and failure handling; baselines; form of the outcome rules; accounting rules; run order and stopping rule. A change needs owner approval and a dated note in this file.
+
+**Adjustable, all fixed before the first M2 run:**
+| Value | Current | Fixed after |
+|---|---|---|
+| Winner margin | 10% (prov.) | noise pilot, with owner approval |
+| Non-inferiority margin | 5% (prov.) | noise pilot, with owner approval |
+| Per-run FLOPs, B_run | 1×10¹⁷ (prov.) | E6 and the pilots (section 12) |
+| Learning rates, tokenizer FLOP share, wavelet weight | pilot choices | their pilots |
+| Tokenizer channels | 8 (prov.) | E2 |
+| Reader thresholds, 16 px cap, targets, overhead factor, tolerances | as written (prov.) | reader check and pilots |
 
 ## 1. Question
 On small synthetic video, how do these compare at equal training cost?
@@ -15,7 +28,8 @@ On small synthetic video, how do these compare at equal training cost?
 |---|---|
 | Clips | 64×64 RGB, 16 frames, values in [0, 1] |
 | Task | Observe frames 1 to 4, predict frames 5 to 16 |
-| Data | E1 generator, same clip indices for every arm |
+| Data | E1 generator; same shuffled clip-index sequence per seed for every arm |
+| Data augmentation | None, for every arm |
 | Total trainable parameters | 33M ± 10% (prov.) |
 | Training compute per run (B_run) | 1×10¹⁷ FLOPs planned (prov.); may be lowered before E10, section 12 |
 | Generator objective | Rectified-flow path, predict clean data, squared error on velocity, logit-normal(0, 1) timesteps |
@@ -68,6 +82,15 @@ For B and C, inference is 50 generator passes, and the tokenizer rows are zero.
 
 **Caching:** latents may be cached, so each training clip is encoded once and that one pass is counted. If they are not cached, every encode is counted. Decide before E10. Work repeated after an interruption is logged as overhead for every arm; it uses up the GPU-hour cap but does not change the planned number of steps.
 
+**Cache storage and I/O, reported separately from FLOPs:** cache size on disk per seed (each seed's tokenizer needs its own cache), write time, bytes read and data-wait time per step. At 16-bit, 200,000 clips take about 3.3 GB at 8 channels, 1.6 GB at 4 and 6.6 GB at 16 [E]. Check free disk in E6. For B and C, report on-the-fly generation time per step. Wall-clock time counts against the GPU-hour cap, so I/O stalls use it up.
+
+**Equivalent data (check before M0; not yet run):**
+1. No flips, crops, colour or temporal augmentation for any arm.
+2. For the same seed and clip index, the hash of the pixel tensor is identical across arms.
+3. For 256 sampled indices, the cached latent matches a fresh encode within 1e-3 relative error (prov.).
+4. The cache is keyed by data version, tokenizer checkpoint hash and clip index.
+5. Arms take different numbers of steps, so report clips seen and unique clips for each.
+
 **Generator steps**, fixed before each run: floor((B_run − F_tokenizer − F_statistics − F_encoding) / F_generator_step).
 
 **Parameters:** E, D and G all count; report the breakdown.
@@ -95,23 +118,24 @@ In-distribution clips are rejected if any object exceeds 2.5 px per frame in any
 
 ## 5. Colour reader and failure handling
 True positions p(k,t) and identities (hues) come from the generator. Generated pixels have no ground truth, so a **non-learned colour reader** extracts positions:
-- A pixel belongs to hue k if saturation ≥ 0.5, value ≥ 0.3 and hue within ±20 degrees (prov.).
-- Components use 8-connectivity; one **qualifies** if its area is at least 50% of that object's true area.
+- A pixel is classed as hue k if saturation ≥ 0.5, value ≥ 0.3 and hue within ±20 degrees of k (prov.). Saturated pixels matching none of the six hues form an "other" class.
+- A **detection** is an 8-connected component of any class whose area is at least 50% of the smallest true object area in that clip.
+- A detection **qualifies** for object k if it has hue k and at least 50% of object k's true area.
 
-It is checked only on synthetic renders against ground truth: on the validation split, detection at least 99% and mean centre error at most 0.5 px (prov.).
+It is checked only on synthetic renders against ground truth: on the validation split, recall at least 99%, precision at least 99% and mean centre error at most 0.5 px (prov.).
 
 **Effect of every outcome**, per object k and predicted frame t:
-| Outcome | Definition | Trajectory error e(k,t) | Persistence of that frame |
-|---|---|---|---|
-| Single detection | Exactly one qualifying component | min(distance to p(k,t), 16) | Can be 1 |
-| Miss | No qualifying component (includes wrong colour or small fragments) | 16 | 0 |
-| Duplicate | Two or more qualifying components | 16 | 0 |
-| Identity swap | Another hue is detected within r of p(k,t) and hue k is not | By the rows above | Not by itself; position errors show in TE |
-| Spurious object | Qualifying component of one of the six hues not in the clip (area at least 50% of the smallest object) | No direct effect | 0 |
+| Outcome | Definition | Trajectory error e(k,t) | Persistence of that frame | Precision |
+|---|---|---|---|---|
+| Single detection | Exactly one qualifying detection | distance to p(k,t), capped at 16 px | Can be 1 | True positive |
+| Miss | No qualifying detection | 16 px | 0 | Lowers recall |
+| Duplicate | Two or more qualifying detections | 16 px | 0 | Extras are false positives |
+| Identity swap | Another hue is detected within r of p(k,t) and hue k is not | By the rows above | By the rows above | Counted by the rows above |
+| Spurious detection | Any detection that is not the one true positive of an object: wrong or absent hue, "other" class, or a non-qualifying piece | No direct effect | 0 | False positive |
 
-The penalty of 16 px is provisional.
+**16 px is a fixed capped penalty, not the largest geometric error possible** (the frame diagonal is about 90.5 px). Its value is provisional.
 
-**Nothing is dropped.** Every true object in every predicted frame of every test clip enters TE, so the denominator is always 12K per clip. Report separately: miss, duplicate, swap and spurious rates; the share of hue-classified pixels outside qualifying components; and the share of saturated pixels matching none of the six hues. A run that diverges or outputs non-finite values is reported as failed, is not replaced, and fails the floor gate.
+**Nothing is dropped.** Every true object in every predicted frame of every test clip enters TE, so the denominator is always 12K per clip. Report separately: miss, duplicate, swap and spurious rates, and the share of saturated pixels outside any detection. A run that diverges or outputs non-finite values is reported as failed, is not replaced, and fails the floor gate.
 
 ## 6. Baselines
 **B0, repeat frame 4:** the prediction for every t from 5 to 16 is frame 4. Positions are p(k,4).
@@ -124,7 +148,8 @@ B0 is a required floor. CV is a reference, nearly exact without bounces, so comp
 For clip i with K objects, frames t = 5 to 16:
 
 - **Trajectory error (px):** TE = mean over clips of [ 1/(12K) · ΣΣ e(k,t) ], with e from section 5. Secondary: TE over single detections only, always shown with its coverage; and TE/64.
-- **Object persistence:** mean over clips and frames of an indicator that is 1 only if every object has exactly one qualifying component and there is no spurious object. It measures existence and identity, not position.
+- **Object persistence:** mean over clips and frames of an indicator that is 1 only if every object has exactly one qualifying detection and the frame has no false positive. It measures existence and identity, not position.
+- **Detection precision and recall:** per frame, TP = number of objects with at least one qualifying detection and FP = number of detections − TP. Precision = ΣTP / Σ(TP + FP), taken as 0 if there are no detections at all; recall = ΣTP / ΣK. Sums run over all clips and predicted frames.
 - **Background flicker:** let M(t) be pixels that are background in both true frames t−1 and t, after dilating objects by 2 px. F = mean over clips of [ Σ(t=6..16) Σ(x in M(t)) Σ(RGB) (Î(t) − Î(t−1))² / (3 · Σ(t) |M(t)|) ]. The true value is 0.
 - **Motion amount:** Σ‖p̂(t) − p̂(t−1)‖ / Σ‖p(t) − p(t−1)‖ over pairs with single detections in both frames; 1.0 is right. Descriptive only; always report the share of pairs used.
 - **High-frequency error:** on luminance Y = 0.299R + 0.587G + 0.114B, P = Σ|FFT(Y)|² over radial frequencies above 0.25 cycles per pixel. E = mean over clips and frames of |log10((P̂ + 1e-8)/(P + 1e-8))|.
@@ -135,15 +160,19 @@ For clip i with K objects, frames t = 5 to 16:
 FVD and FID are not used for decisions; their networks were trained on natural data.
 
 ## 8. Stages
-| Stage | Runs | FLOPs per run |
-|---|---|---|
-| M0 smoke test | each arm overfits 64 clips | negligible |
-| M1 learning-rate pilots | 2 each: A tokenizer, A generator, B, C | 1×10¹⁶ |
-| M1 noise pilot | A, B and C, 3 seeds each | 2×10¹⁶ |
-| M2 E10 | A, B, C, 3 seeds each | B_run |
-| M2 E11 | V3, V4, V5, 3 seeds each | B_run |
+| Stage | Runs | FLOPs per run | Charged to |
+|---|---|---|---|
+| M0 smoke test | each arm overfits 64 clips | negligible | E10 |
+| M1 learning-rate pilots | 8 (2 each: A tokenizer, A generator, B, C) | 1×10¹⁶ | E10 |
+| M1 tokenizer-share pilot (optional) | up to 2 | 1×10¹⁶ | E10 |
+| M1 noise pilot | 9 (A, B, C, 3 seeds each) | 2×10¹⁶ | E10 |
+| M1 wavelet-weight pilot | 2 (V4 at weight 0.1 and 1.0) | 1×10¹⁶ | E11 |
+| M2 E10 | 9 (A, B, C, 3 seeds each) | B_run | E10 |
+| M2 E11 | 9 (V3, V4, V5, 3 seeds each), or 12 with memory-matched C | B_run | E11 |
 
-E11: V1 = B and V2 = C (reused from E10), V3 = C without skips, V4 = B plus 3D wavelet loss, V5 = C plus 3D wavelet loss. The wavelet weight is chosen in a pilot from 0.1 and 1.0. Because V1 and V2 are reused, **E10 and E11 use the same B_run**.
+Pilot sizes are fixed and do not shrink with B_run.
+
+E11: V1 = B and V2 = C (reused from E10), V3 = C without skips, V4 = B plus 3D wavelet loss, V5 = C plus 3D wavelet loss. Because V1 and V2 are reused, **E10 and E11 use the same B_run**.
 
 **Repeatability:** record commit, config, library versions, GPU and data hash. A resumed run must be within 1% in loss of an uninterrupted one 100 steps after resuming (prov.).
 
@@ -176,17 +205,24 @@ TE ≤ 2 px; persistence ≥ 0.95; flicker ≤ 0.001. Keep until checked in the 
 - [ ] Any pretrained evaluator runs separately after training, is listed with its version and never feeds back.
 
 ## 12. Budget caps and stopping rule
-**Caps are totals, not per candidate.** E10: 70 T4-hours for all candidates, seeds and pilots together. E11: 50 T4-hours for all its new runs. One T4-hour is one T4 for one hour (two busy T4s count as two). Training, restarts, failed runs and evaluation all count. E1, E2, E6 and E7 have their own caps.
+**Caps are totals, not per candidate.** E10: 70 T4-hours for all candidates, seeds and pilots together. E11: 50 T4-hours including its pilot. One T4-hour is one T4 for one hour (two busy T4s count as two). Training, restarts, failed runs and evaluation all count. E1, E2, E6 and E7 have their own caps.
 
-**The 44–172 T4-hour figure** is the whole plan (E10, E11, pilots) with 50% headroom [E]. By experiment: E10 about 25–97, E11 about 19–75. So at the pessimistic speed the plan **does not fit** the caps, and B_run must be lowered.
+**Planning estimate [E], with 50% headroom:** E10 about 25–98 T4-hours, E11 about 20–77, together 45–175. The slow case does not fit the caps.
 
-**Setting B_run** (after E6 and the pilots, before the first M2 run):
-1. r = measured effective TFLOP/s, converted to FLOPs per hour (use the slowest arm); h = hours of the E10 cap already used; o = overhead factor for evaluation and restarts, 1.25 (prov.) or the measured value if larger.
-2. n11 = 9 runs, or 12 if H10 needs separate memory-matched C runs.
-3. B_run = the smallest of: 1×10¹⁷; (70 − h)·r / (9·o); 50·r / (n11·o). Round down to 2 figures. One value for all arms.
-4. If B_run would be below **2×10¹⁶** (the noise-pilot size), **do not start E10**. Report it as blocked for lack of compute and ask the owner to raise the cap or find hardware.
+**Terms:** r = measured effective rate of the slowest arm, from counted FLOPs and wall-clock time; o = overhead factor for evaluation and restarts, 1.25 (prov.) or the measured value if larger; h10, h11 = cap hours already used by each experiment's pilots; n11 = 9 or 12.
 
-With o = 1.25 and n11 = 9 [E]: no reduction is needed if r ≥ 6.25 TFLOP/s. At 5 TFLOP/s, B_run = 8×10¹⁶ (6×10¹⁶ if n11 = 12). Below about 1.9 TFLOP/s E10 cannot start.
+**Rule:**
+1. After E6, if r is below **2.3 TFLOP/s**, do not start, including pilots. Report it as blocked for lack of compute.
+2. After the pilots and before any M2 run, B_run = the smallest of: 1×10¹⁷; (70 − h10)·r / (9·o); (50 − h11)·r / (n11·o), with hours converted to seconds. Round down to 2 figures. One value for all arms.
+3. If B_run would be below **2×10¹⁶**, do not start M2. Report it and ask the owner to raise a cap or find hardware.
+
+**Planning thresholds [E]** (o = 1.25 on pilots and full runs; pilot FLOPs 2.8×10¹⁷ for E10 including the optional pilot, 2×10¹⁶ for E11):
+| Rate needed for | E10 (cap 70) | E11, 9 runs (cap 50) | E11, 12 runs |
+|---|---|---|---|
+| Minimum B_run of 2×10¹⁶ | 2.28 | 1.39 | 1.81 |
+| Full B_run of 1×10¹⁷ | 5.85 | 6.39 | 8.47 |
+
+So E10 sets the start threshold (about 2.3 TFLOP/s) and E11 sets the full-budget threshold. At 5 TFLOP/s, B_run would be 7.7×10¹⁶ (5.8×10¹⁶ with 12 E11 runs).
 
 **During M2:**
 - Never change B_run, and never cut seeds or budget for one arm only.
