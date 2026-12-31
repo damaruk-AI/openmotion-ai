@@ -9,7 +9,7 @@ Status: **Accepted** (owner's stated rule), **Proposed** (needs owner approval),
 | D-003 | No implementation before R0 approval | Accepted | Owner instruction |
 | D-004 | External pretrained models: excluded from model weights, training losses and distillation; allowed for captioning and evaluation, with disclosure | Accepted (2026-12-26) | Owner approved Option B; policy below |
 | D-005 | Released weights trained only on tier A and B data | Proposed | Keeps release rights clear; shrinks available data |
-| D-006 | First domain is synthetic, then one narrow licensed domain | Proposed | Cheap, measurable, rights-clean |
+| D-006 | First domain is synthetic, then one narrow licensed domain | Proposed | Recommendation: approve with restrictions; see record below |
 | D-007 | Licenses for code (suggest Apache-2.0), weights and data | Open | Depends on D-005 |
 | D-008 | Tokenizer type and compression, or no tokenizer | Open | E2, E10, E11; evidence note below |
 | D-009 | Attention design | Open | E4 |
@@ -25,6 +25,20 @@ Status: **Accepted** (owner's stated rule), **Proposed** (needs owner approval),
 2. No pretrained models in OPENMOTION training losses or teacher-based distillation.
 3. External pretrained models may be used for caption generation and evaluation.
 4. All external pretrained tools are disclosed, documented and kept separate from our learned weights.
+
+## D-006: decision record (PROPOSED, awaiting owner)
+**Question:** should training start in a synthetic domain before licensed real video?
+
+**Options:** (A) approve synthetic-domain-first; (B) approve with restrictions; (C) reject and start with licensed real video.
+
+**Evidence (search excerpts, not full readings):**
+- Simple synthetic physics: strong in distribution, failures out of distribution (https://arxiv.org/abs/2411.02385).
+- Simulated clips improved physics in pretrained models; randomly initialized models did not match them in that study (https://arxiv.org/pdf/2503.09595).
+- No demonstration found of synthetic pretraining transferring to real video for a from-scratch model.
+
+**Recommendation:** B. Restrictions: E1 is the only R1 training domain; procedural or allow-listed rendered data, with the D-015 hold; no real-world claims; measurable transition gates with a 200 T4-hour escape clause (provisional); after R1, a small evaluation-only check on our own consented clips, separately approved.
+
+**Does not decide:** D-005, D-008, D-014 or D-015. Full brief: [research/decisions/D-006_BRIEF.md](research/decisions/D-006_BRIEF.md).
 
 ## D-008: evidence so far (decision remains OPEN)
 - Pixel-space video has published support (JVT, U-JiT), not reproduced by us.
@@ -42,7 +56,7 @@ The entries below are expectations, not tested results, and not legal advice.
 | | Option A: strict prohibition | Option B: conditional permission |
 |---|---|---|
 | Rule | No such media in any training set | Allowed only if every condition below is met |
-| Technical | Clearer from-scratch claim; no inherited generator artifacts or biases. Enforcing it on web data may need detectors, which D-014 does not currently allow | May add controllable variety; For images, MicroDiT reports better CLIP score and GPT-4o-judged preference, with FID and GenEval about unchanged. Risks passing a generator’s knowledge and errors into our weights, close in effect to distillation; needs ablation against real-only data |
+| Technical | Clearer from-scratch claim; no inherited generator artifacts or biases. Enforcing it on web data may need detectors, which D-014 does not currently allow | May add controllable variety. For images, MicroDiT reports better CLIP score and GPT-4o-judged preference, with FID and GenEval about unchanged. Risks passing a generator’s knowledge and errors into our weights, close in effect to distillation; needs ablation against real-only data |
 | Licensing | Avoids dependence on generator terms, though real data still needs clearance | Each generator’s terms must permit training on outputs; licence of each generated dataset must be checked; copyright status of outputs can be unclear and vary by country |
 | Data availability | Smaller pool; loses generated datasets such as JourneyDB and DiffusionDB (licences not checked); effect on anime and 3D unknown | Larger pool, possibly useful where licensed real data is scarce; how much is rights-clear is unknown |
 
