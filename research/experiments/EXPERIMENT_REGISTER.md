@@ -5,7 +5,7 @@ None has run. All caps are **provisional and untested**: they are spending limit
 | ID | Experiment | Output | Provisional GPU-hour cap | Depends on | Status |
 |---|---|---|---|---|---|
 | E0 | Data manifest and license checker | Valid manifest and external-tool register for first dataset | 0 | D-005 | Planned |
-| E1 | Synthetic video generator, splits, colour reader and baselines B0 and CV | Dataset, ground truth, reader check, baseline values | 0 | D-006 | Planned |
+| E1 | Synthetic video generator, splits, colour reader and baselines B0 and CV | Dataset, ground truth, reader check, baseline values, generation throughput (required before any pilot or full run, D-006) | 0 | D-006 | Planned |
 | E6 | Throughput and memory benchmark on T4 | GPU-hours per training step by size | 2 | E1 | Planned |
 | E7 | Checkpoint and resume across sessions | Identical loss curve within tolerance | 3 | E1 | Planned |
 | E2 | Tokenizer comparison | Reconstruction and latent size table | 20 | E6 | Planned |
@@ -18,6 +18,8 @@ None has run. All caps are **provisional and untested**: they are spending limit
 | E11 | Hierarchy, skip and wavelet-loss ablation | Screening outcomes for H9, H10 | 50 total | E10 | Planned |
 
 Run order: E0, E1, E6, E7, E2, E10, E11, E3, E4, E5, then E8 and E9.
+
+Caps are limits, not authorization. Together they add up to 265 T4-hours, above the provisional 200 T4-hour stop-and-ask point of D-006.
 
 E10 and E11 design, metrics, decision rules and the budget-reduction rule: [E10_E11_PROTOCOL.md](../evaluations/E10_E11_PROTOCOL.md). Their results apply to the synthetic benchmark only.
 

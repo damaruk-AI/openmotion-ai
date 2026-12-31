@@ -9,7 +9,7 @@ Status: **Accepted** (owner's stated rule), **Proposed** (needs owner approval),
 | D-003 | No implementation before R0 approval | Accepted | Owner instruction |
 | D-004 | External pretrained models: excluded from model weights, training losses and distillation; allowed for captioning and evaluation, with disclosure | Accepted (2026-12-26) | Owner approved Option B; policy below |
 | D-005 | Released weights trained only on tier A and B data | Proposed | Keeps release rights clear; shrinks available data |
-| D-006 | First domain is synthetic, then one narrow licensed domain | Proposed | Recommendation: approve with restrictions; see record below |
+| D-006 | Synthetic-domain-first with restrictions, then one narrow licensed domain | Accepted (2026-12-31) | Owner approved Option B; policy below |
 | D-007 | Licenses for code (suggest Apache-2.0), weights and data | Open | Depends on D-005 |
 | D-008 | Tokenizer type and compression, or no tokenizer | Open | E2, E10, E11; evidence note below |
 | D-009 | Attention design | Open | E4 |
@@ -26,19 +26,26 @@ Status: **Accepted** (owner's stated rule), **Proposed** (needs owner approval),
 3. External pretrained models may be used for caption generation and evaluation.
 4. All external pretrained tools are disclosed, documented and kept separate from our learned weights.
 
-## D-006: decision record (PROPOSED, awaiting owner)
-**Question:** should training start in a synthetic domain before licensed real video?
+## D-006: official policy (ACCEPTED 2026-12-31, Option B)
+1. The initial R1 training domain is the existing 64×64 procedural synthetic moving-shapes benchmark (E1 generator).
+2. No non-commercial assets. No AI-generated media while D-015 remains open.
+3. No real-world capability claims based solely on synthetic results.
+4. Separate owner approval is required before any real-world training data is introduced, and before the proposed real-video evaluation is conducted.
 
-**Options:** (A) approve synthetic-domain-first; (B) approve with restrictions; (C) reject and start with licensed real video.
+**Conditions**
+- The 200 T4-hour failure threshold is provisional. It is a point to stop and ask; it does not authorize any spending.
+- The synthetic-to-real transition gates are provisional until evidence supports them.
+- E1 must measure data-generation throughput before large-scale training (here: before any pilot or full training run).
+- D-004 and the frozen experiment protocols are unchanged.
 
-**Evidence (search excerpts, not full readings):**
+**Does not decide or approve:** D-005, D-008, D-014, D-015, R0, R1 or any dataset, run or implementation.
+
+**Evidence at the time of decision (search excerpts, not full readings):**
 - Simple synthetic physics: strong in distribution, failures out of distribution (https://arxiv.org/abs/2411.02385).
 - Simulated clips improved physics in pretrained models; randomly initialized models did not match them in that study (https://arxiv.org/pdf/2503.09595).
 - No demonstration found of synthetic pretraining transferring to real video for a from-scratch model.
 
-**Recommendation:** B. Restrictions: E1 is the only R1 training domain; procedural or allow-listed rendered data, with the D-015 hold; no real-world claims; measurable transition gates with a 200 T4-hour escape clause (provisional); after R1, a small evaluation-only check on our own consented clips, separately approved.
-
-**Does not decide:** D-005, D-008, D-014 or D-015. Full brief: [research/decisions/D-006_BRIEF.md](research/decisions/D-006_BRIEF.md).
+Full brief: [research/decisions/D-006_BRIEF.md](research/decisions/D-006_BRIEF.md).
 
 ## D-008: evidence so far (decision remains OPEN)
 - Pixel-space video has published support (JVT, U-JiT), not reproduced by us.

@@ -6,7 +6,8 @@
 - Report GPU-hours, parameters, sampling steps and resolution with every score.
 - Compare only at equal settings. Report failures and negative results.
 - E10 and E11 follow [E10_E11_PROTOCOL.md](E10_E11_PROTOCOL.md), which takes precedence for them.
-- Results on synthetic benchmarks are not evidence of real-world video-generation capability.
+- Results on synthetic benchmarks are not evidence of real-world video-generation capability. No real-world capability claim may rest on them alone (D-006).
+- Any evaluation on real video, including Physics-IQ, needs separate owner approval first (D-006).
 
 ## Measures
 | Area | Measure | Caveat |

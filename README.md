@@ -4,7 +4,7 @@
 
 It is **not** an aggregator, API wrapper or model router.
 
-**Status: R0 (research foundation). No model code or weights exist yet.** No performance or novelty is claimed.
+**Status: R0 (research foundation). No model code or weights exist yet.** No performance or novelty is claimed. Initial work is planned on synthetic data only, and synthetic results are not claims about real-world video.
 
 ## Documents
 | File | Contents |

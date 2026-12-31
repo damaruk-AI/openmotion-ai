@@ -1,11 +1,11 @@
 # D-006 Decision Brief: synthetic-domain-first?
 
-**Status: D-006 is Proposed. This brief recommends; only the owner decides.** 31 December 2026. Nothing was generated, downloaded or run.
+**Status: D-006 is ACCEPTED (31 December 2026): the owner approved Option B.** The official policy is in [DECISION_LOG.md](../../DECISION_LOG.md); this brief is the supporting analysis. Nothing was generated, downloaded or run.
 
 Tags: **[S]** source read as search excerpts or a web page only, not in full. **[E]** our estimate. **[H]** judgment or hypothesis.
 
-## Recommendation
-**Approve with restrictions** (option B). Synthetic data is the only domain that gives exact ground truth at a cost we can afford, but it is a test bed, not a route to realism that anyone has shown for a from-scratch model [H].
+## Decision
+**Approved with restrictions** (option B). Synthetic data is the only domain that gives exact ground truth at a cost we can afford, but it is a test bed, not a route to realism that anyone has shown for a from-scratch model [H].
 
 ## 1. The three initial domains
 | | Procedural 2D synthetic | Physics-based 3D simulation | Licensed real-world video |
@@ -47,15 +47,15 @@ Real textures, materials and lighting; visual diversity; people, faces and anima
 
 S0 does not change the E10/E11 protocol. Captions from generator state need no pretrained captioner.
 
-## 5. When to move to licensed real video (all values provisional)
-Move to a **first narrow real domain** when all hold:
+## 5. When to move to licensed real video (gates provisional until evidence supports them)
+Consider a **first narrow real domain** when all hold, and then only with separate owner approval:
 1. R1 acceptance criteria are met.
 2. At least one model meets the protocol targets on the in-distribution synthetic test: trajectory error ≤ 2 px and persistence ≥ 0.95.
 3. On the held-out appearance split, its trajectory error is at most 1.5 times its in-distribution value [H]. The motion hold-outs are reported, not gated, because extrapolation is expected to fail [S1].
 4. A licensed real set exists with a complete manifest (tier A or B), with D-005, D-014 and D-015 resolved.
 5. A measured cost plan for 128 px shows it fits secured compute.
 
-**Escape clause:** if gate 2 or 3 is not met after 200 T4-hours in total on synthetic work (prov.), stop scaling synthetic data and ask the owner to choose between a small real-video study and redesign. Gates must not trap the project.
+**Escape clause (provisional):** if gate 2 or 3 is not met after 200 T4-hours in total on synthetic work, stop scaling synthetic data and ask the owner to choose between a small real-video study and redesign. Gates must not trap the project. The figure authorizes no spending and no real data. Experiment caps in the register add up to 265 T4-hours, so this point can be reached before all of them are used.
 
 After the move, success is measured again on real held-out clips against the repeat-frame baseline. Synthetic scores do not carry over.
 
@@ -72,7 +72,7 @@ After the move, success is measured again on real held-out clips against the rep
 | R1 training (E10, E11, pilots) | 45 to 175 T4-hours [E] |
 | One 128 px run with the same number of steps | about 4×10¹⁷ FLOPs, 6 to 22 T4-hours [E] |
 
-**Risk found:** generating on the fly could be slower than the GPU. E1 should measure render speed; if it is the bottleneck, render once and cache. That keeps the protocol's fixed clips but changes the compute plan's assumption of on-the-fly data.
+**Required:** generating on the fly could be slower than the GPU. E1 must measure generation throughput before any pilot or full training run. If it is the bottleneck, render once and cache. That keeps the protocol's fixed clips but changes the compute plan's assumption of on-the-fly data.
 
 ## 7. Licensing and provenance
 Not legal advice.
@@ -96,15 +96,15 @@ Not legal advice.
 
 Alternatives: a mixed start (synthetic plus a small real set from the beginning), which tests transfer early but needs rights work and splits compute; or real video first.
 
-## 10. The three possible decisions
+## 10. The three options considered (B was approved)
 **A. Approve synthetic-domain-first.** Synthetic only until the section 5 gates. Simplest. Weakness: nothing limits drift or tests realism early.
 
-**B. Approve with restrictions (recommended).**
-1. S0 is the only R1 training domain.
-2. Procedural or allow-listed rendered data only; no non-commercial assets; D-015 hold applies.
-3. No claim about real video from synthetic results.
-4. Use the section 5 gates and the 200 T4-hour escape clause.
-5. After R1, one small real-video check for **evaluation only**: a few hundred of our own consented clips, to measure tokenizer reconstruction. No training on them. It needs its own approval before recording.
+**B. Approve with restrictions (APPROVED).**
+1. S0 is the initial R1 training domain.
+2. No non-commercial assets; no AI-generated media while D-015 is open.
+3. No real-world capability claims based solely on synthetic results.
+4. Use the provisional section 5 gates and escape clause.
+5. A small real-video check for **evaluation only** is proposed for after R1: a few hundred of our own consented clips, to measure tokenizer reconstruction, with no training on them. **It is not approved**; it needs separate owner approval before recording or running.
 
 **C. Reject; start with licensed real video.** A narrow domain, such as consented recordings of objects moving on a table. Gains realism evidence; loses exact ground truth, needs a larger tokenizer and more compute, and waits on D-005 and D-014. E1, E10 and E11 would have to be redesigned.
 

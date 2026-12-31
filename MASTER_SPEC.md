@@ -38,6 +38,8 @@ OM-Vision and OM-Render are trained together as one autoencoder. If the raw-pixe
 | R3 | 256 px, 2–5 s | text, first frame | several domains |
 | R4 | higher, set after R3 | text, reference | broad |
 
+Data domain order follows D-006: R1 is synthetic; moving to real data needs separate owner approval.
+
 ## 5. Requirements
 - Every run records: code commit, config, seed, data manifest version, hardware, GPU-hours.
 - Training must checkpoint and resume (free sessions end after hours).
