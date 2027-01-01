@@ -6,12 +6,16 @@ Not legal advice. Have a qualified person review before any public weight releas
 No item enters training without a recorded source, license and permission basis. Unknown means excluded.
 
 ## Tiers
-| Tier | Examples | Use |
+The A/B structure is proposed under D-005. The exclusion of non-commercial-only material is already accepted (D-006).
+
+| Tier | Contents | Use |
 |---|---|---|
-| A | Data we generate procedurally, render or record with consent; verified CC0 / public domain | Training and release |
-| B | Verified CC BY (per item, with attribution) | Training and release |
-| C | Research-only or non-commercial | Isolated experiments only; never in released weights |
-| X | Unknown license, terms-of-service violations, pirated film/anime, outputs of services whose terms forbid training | Never |
+| A | Original procedural, synthetic or rendered data we make, using no ineligible asset and no pretrained generator | Training and release |
+| B | Verified permission for training and open-weight release: B1 CC0 or public domain; B2 CC BY (per item, with attribution); B3 written consent, commission or licence | Training and release |
+| C | Research-only or non-commercial-only | **Never in any training dataset** |
+| X | Unknown, missing or unverifiable licence; NoDerivatives; ShareAlike (until D-005 review); terms that forbid training; pirated material | Never in training |
+
+Use of tier C material for evaluation only is not decided here.
 
 ## Checked so far
 - **Panda-70M:** Snap licenses it for non-commercial research only → tier C.
@@ -37,9 +41,15 @@ Not decided; see DECISION_LOG.md. While it is open, no dataset containing such m
 
 ## Synthetic-domain-first rules (D-006, accepted)
 - The initial R1 training domain is the 64×64 procedural moving-shapes benchmark.
-- No non-commercial assets in it or in any later synthetic set, even for isolated experiments. The general tier C rule above is unchanged for other material.
+- Non-commercial-only assets are permanently excluded from every OPENMOTION training dataset, independently of D-015.
 - No AI-generated media, including textures and 3D assets, while D-015 is open. Exclude assets whose origin cannot be established.
 - Real-world training data, and any evaluation on real video, need separate owner approval first.
+
+## Evidence and lineage (proposed, D-005)
+- Keep the licence text and the page showing it (archived copy and hash), retrieval date, reviewer and review date.
+- Keep consent and commission agreements privately, never in the public repository.
+- Every checkpoint records the hash of its data manifest and the checkpoint it started from.
+- Keep records for as long as any model trained on the data is distributed.
 
 ## People and safety
 - No identity training on real people without documented consent.

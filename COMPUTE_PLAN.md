@@ -47,9 +47,9 @@ Our plan uses about 33M parameters and 256 tokens. Planning figure: about 6 GFLO
 
 **Caps versus estimate:** the caps are 70 T4-hours for E10 (including pilots) and 50 for E11 (including its pilot), each a total across all candidates, 120 together. The estimate with headroom splits into E10 25–98 and E11 20–77, so the slow case exceeds both caps. The protocol (section 12) then lowers the per-run FLOPs equally for all arms before the full runs: none needed at about 6.4 TFLOP/s or faster (8.5 with 12 E11 runs); 7.7×10¹⁶ at 5 TFLOP/s; no start below about 2.3 TFLOP/s.
 
-**Limits:** single 16 GB GPUs, sessions of about 12 hours (secondary source), a floating weekly quota, no multi-node training. Hence: checkpointing is mandatory and nothing larger than this scale is claimed. Data is either generated on the fly or rendered once and cached; E1 measures generation throughput to decide, before any pilot or full run (D-006).
+**Limits:** single 16 GB GPUs, sessions of about 12 hours (secondary source), a floating weekly quota, no multi-node training. Hence: checkpointing is mandatory and nothing larger than this scale is claimed. Data is either generated on the fly or rendered once and cached; E1 measures generation throughput to decide, before any model-training pilot; a small speed test may be run only after R0 approval (D-006).
 
-**200 T4-hour point (D-006, provisional):** a place to stop and ask if the synthetic accuracy gates are unmet. It is not a budget and authorizes no spending.
+**200 T4-hour checkpoint (D-006):** cumulative across the whole project. Pause before crossing it and request owner approval. It is not a budget and authorizes no spending.
 
 ## Text-encoder budget (provisional, untested)
 Rule of thumb (not verified here): training FLOPs ≈ 6 × parameters × tokens. Throughput assumption: 19.5 TFLOP/s on a T4 (30% of peak, as in the D2L figure below). Data loading and failed runs are excluded.

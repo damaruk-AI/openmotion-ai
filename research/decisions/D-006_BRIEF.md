@@ -55,7 +55,7 @@ Consider a **first narrow real domain** when all hold, and then only with separa
 4. A licensed real set exists with a complete manifest (tier A or B), with D-005, D-014 and D-015 resolved.
 5. A measured cost plan for 128 px shows it fits secured compute.
 
-**Escape clause (provisional):** if gate 2 or 3 is not met after 200 T4-hours in total on synthetic work, stop scaling synthetic data and ask the owner to choose between a small real-video study and redesign. Gates must not trap the project. The figure authorizes no spending and no real data. Experiment caps in the register add up to 265 T4-hours, so this point can be reached before all of them are used.
+**Owner-review checkpoint:** 200 T4-hours is a cumulative, project-level checkpoint. Work pauses before crossing it and the owner is asked for approval. It authorizes no spending and no real data. If gate 2 or 3 is unmet at that review, the owner chooses between a small real-video study, redesign and continuing. Experiment caps in the register add up to 265 T4-hours, so the checkpoint can be reached before all of them are used.
 
 After the move, success is measured again on real held-out clips against the repeat-frame baseline. Synthetic scores do not carry over.
 
@@ -72,7 +72,7 @@ After the move, success is measured again on real held-out clips against the rep
 | R1 training (E10, E11, pilots) | 45 to 175 T4-hours [E] |
 | One 128 px run with the same number of steps | about 4×10¹⁷ FLOPs, 6 to 22 T4-hours [E] |
 
-**Required:** generating on the fly could be slower than the GPU. E1 must measure generation throughput before any pilot or full training run. If it is the bottleneck, render once and cache. That keeps the protocol's fixed clips but changes the compute plan's assumption of on-the-fly data.
+**Required:** generating on the fly could be slower than the GPU. E1 must measure generation throughput before any model-training pilot; a small speed test may be run only after R0 approval. If it is the bottleneck, render once and cache. That keeps the protocol's fixed clips but changes the compute plan's assumption of on-the-fly data.
 
 ## 7. Licensing and provenance
 Not legal advice.
@@ -101,7 +101,7 @@ Alternatives: a mixed start (synthetic plus a small real set from the beginning)
 
 **B. Approve with restrictions (APPROVED).**
 1. S0 is the initial R1 training domain.
-2. No non-commercial assets; no AI-generated media while D-015 is open.
+2. Non-commercial-only assets permanently excluded from training datasets, independently of D-015; no AI-generated media while D-015 is open.
 3. No real-world capability claims based solely on synthetic results.
 4. Use the provisional section 5 gates and escape clause.
 5. A small real-video check for **evaluation only** is proposed for after R1: a few hundred of our own consented clips, to measure tokenizer reconstruction, with no training on them. **It is not approved**; it needs separate owner approval before recording or running.

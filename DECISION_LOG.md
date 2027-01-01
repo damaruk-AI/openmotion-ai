@@ -8,7 +8,7 @@ Status: **Accepted** (owner's stated rule), **Proposed** (needs owner approval),
 | D-002 | No pretrained video-generation weights | Accepted | Core principle |
 | D-003 | No implementation before R0 approval | Accepted | Owner instruction |
 | D-004 | External pretrained models: excluded from model weights, training losses and distillation; allowed for captioning and evaluation, with disclosure | Accepted (2026-12-26) | Owner approved Option B; policy below |
-| D-005 | Released weights trained only on tier A and B data | Proposed | Keeps release rights clear; shrinks available data |
+| D-005 | Released weights trained only on openly usable data (tiers A and B) | Proposed | Recommendation: option P2; see record below |
 | D-006 | Synthetic-domain-first with restrictions, then one narrow licensed domain | Accepted (2026-12-31) | Owner approved Option B; policy below |
 | D-007 | Licenses for code (suggest Apache-2.0), weights and data | Open | Depends on D-005 |
 | D-008 | Tokenizer type and compression, or no tokenizer | Open | E2, E10, E11; evidence note below |
@@ -26,17 +26,30 @@ Status: **Accepted** (owner's stated rule), **Proposed** (needs owner approval),
 3. External pretrained models may be used for caption generation and evaluation.
 4. All external pretrained tools are disclosed, documented and kept separate from our learned weights.
 
+## D-005: decision record (PROPOSED, awaiting owner)
+**Question:** which data may train publicly released OPENMOTION weights?
+
+**Options:** P1 own data, public domain and bespoke consent only; P2 P1 plus CC BY; P3 P2 plus ShareAlike with matching release terms; P4 rely on copyright exceptions.
+
+**Recommendation:** P2. Eligible: our own procedural or synthetic data; CC0 or verified public domain; CC BY; written consent, commission or licence that covers training and open-weight release for any use. Excluded: non-commercial-only (already permanent under D-006), NoDerivatives, ShareAlike (until reviewed), unknown or unverifiable, and terms that forbid training.
+
+**Owner must accept knowingly:** CC0 and CC BY do not mention AI training. P2 treats their broad grant as enough. If "explicitly permits" must mean training is named, choose P1.
+
+Not legal advice. Full brief: [research/decisions/D-005_BRIEF.md](research/decisions/D-005_BRIEF.md).
+
 ## D-006: official policy (ACCEPTED 2026-12-31, Option B)
 1. The initial R1 training domain is the existing 64×64 procedural synthetic moving-shapes benchmark (E1 generator).
-2. No non-commercial assets. No AI-generated media while D-015 remains open.
+2. Non-commercial-only assets are permanently excluded from OPENMOTION training datasets, independently of D-015. No AI-generated media while D-015 remains open.
 3. No real-world capability claims based solely on synthetic results.
 4. Separate owner approval is required before any real-world training data is introduced, and before the proposed real-video evaluation is conducted.
 
 **Conditions**
-- The 200 T4-hour failure threshold is provisional. It is a point to stop and ask; it does not authorize any spending.
+- 200 T4-hours is a cumulative project-level owner-review checkpoint. It does not authorize spending. Work pauses before crossing it and approval is requested.
 - The synthetic-to-real transition gates are provisional until evidence supports them.
-- E1 must measure data-generation throughput before large-scale training (here: before any pilot or full training run).
+- E1 must measure synthetic data-generation throughput before any model-training pilot. A small data-generation speed test may be run only after R0 approval.
 - D-004 and the frozen experiment protocols are unchanged.
+
+Points on non-commercial assets, E1 and the 200 T4-hour checkpoint clarified by the owner on 2027-01-01.
 
 **Does not decide or approve:** D-005, D-008, D-014, D-015, R0, R1 or any dataset, run or implementation.
 
